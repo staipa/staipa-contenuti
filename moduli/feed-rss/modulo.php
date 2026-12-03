@@ -9,6 +9,8 @@ Author URI: https://www.stefanogiolo.it
 License: GPL2
 */
 
+if (!defined('ABSPATH')) exit;
+
 // Limita il numero di parole
 function staipa_limit_words($text, $limit) {
     $text = trim($text);
@@ -353,7 +355,7 @@ function display_rss_feed($atts) {
         $clean_content = staipa_clean_feed_content($raw_content);
 
         if ($format === 'html' && !$is_widget) {
-            $output .= '<div class="rss-content">' . $clean_content . '</div>';
+            $output .= '<div class="rss-content">' . wp_kses_post($clean_content) . '</div>';
         } else {
             $plain_text = wp_strip_all_tags($clean_content);
             $plain_text = html_entity_decode($plain_text, ENT_QUOTES | ENT_HTML5, 'UTF-8');

@@ -4,7 +4,7 @@ Tags: shortcode, pagine figlie, categorie, rss, video
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.4
+Stable tag: 1.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -35,6 +35,9 @@ In wp-config.php: `define( 'STAIPA_SPEGNI', 'contenuti' );` spegne tutto, `defin
 3. Se avevi i vecchi plugin separati, disattivali e cancellali: i moduli ne usano lo stesso codice, gli stessi shortcode e le stesse impostazioni. Finché un vecchio plugin è attivo, il modulo corrispondente resta fermo.
 
 == Changelog ==
+
+= 1.5 =
+* Lettore di feed RSS: il contenuto dei feed esterni passa anche da wp_kses_post prima di essere mostrato; il file del modulo non si può più aprire direttamente.
 
 = 1.4 =
 * I fogli di stile di Albero e Articoli di una categoria hanno come versione la data del file: dopo un aggiornamento Cloudflare e i browser non tengono la copia vecchia.
