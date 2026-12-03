@@ -4,7 +4,7 @@ Tags: shortcode, pagine figlie, categorie, rss, video
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.3
+Stable tag: 1.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -35,6 +35,9 @@ In wp-config.php: `define( 'STAIPA_SPEGNI', 'contenuti' );` spegne tutto, `defin
 3. Se avevi i vecchi plugin separati, disattivali e cancellali: i moduli ne usano lo stesso codice, gli stessi shortcode e le stesse impostazioni. Finché un vecchio plugin è attivo, il modulo corrispondente resta fermo.
 
 == Changelog ==
+
+= 1.4 =
+* I fogli di stile di Albero e Articoli di una categoria hanno come versione la data del file: dopo un aggiornamento Cloudflare e i browser non tengono la copia vecchia.
 
 = 1.3 =
 * Albero delle pagine figlie: il foglio di stile non fissa più colori (prima link blu e bordi viola): link nel colore del tema, bordi e separatori derivati dal colore del testo.

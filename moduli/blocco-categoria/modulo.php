@@ -99,14 +99,14 @@ function staipa_custom_category_shortcode($atts) {
     wp_reset_postdata();
 
     // Il CSS serve solo quando lo shortcode mostra davvero degli articoli
-    wp_enqueue_style('staipa-category-style', plugins_url('style.css', __FILE__), array(), '1.7');
+    wp_enqueue_style('staipa-category-style', plugins_url('style.css', __FILE__), array(), (string) filemtime(__DIR__ . '/style.css'));
     return $output;
 }
 
 // Funzione per includere il file CSS
 function staipa_custom_category_enqueue_styles() {
     // Prima il CSS veniva caricato su tutte le pagine: ora lo carica lo shortcode, solo quando serve.
-    wp_register_style('staipa-category-style', plugins_url('style.css', __FILE__), array(), '1.7');
+    wp_register_style('staipa-category-style', plugins_url('style.css', __FILE__), array(), (string) filemtime(__DIR__ . '/style.css'));
 }
 
 // Aggiungi l'azione per includere il CSS solo nelle pagine del frontend

@@ -18,7 +18,7 @@ function staipa_child_pages_tree_shortcode($atts) {
         return '';
     }
     // Il CSS serve solo dove c'è lo shortcode
-    wp_enqueue_style('staipa-child-pages-tree', plugins_url('staipa-child-pages-tree.css', __FILE__), array(), '1.3');
+    wp_enqueue_style('staipa-child-pages-tree', plugins_url('staipa-child-pages-tree.css', __FILE__), array(), (string) filemtime(__DIR__ . '/staipa-child-pages-tree.css'));
 
     // Sanitizza e usa l'ID della pagina corrente, la lunghezza del testo e il colore del link
     $atts = shortcode_atts(array(
@@ -120,7 +120,7 @@ function staipa_child_pages_tree_enqueue_styles() {
     if (is_singular()) {
         $p = get_queried_object();
         if ($p instanceof WP_Post && has_shortcode($p->post_content, 'child_pages_tree')) {
-            wp_enqueue_style('staipa-child-pages-tree', plugins_url('staipa-child-pages-tree.css', __FILE__), array(), '1.3');
+            wp_enqueue_style('staipa-child-pages-tree', plugins_url('staipa-child-pages-tree.css', __FILE__), array(), (string) filemtime(__DIR__ . '/staipa-child-pages-tree.css'));
         }
     }
 }
