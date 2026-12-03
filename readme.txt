@@ -4,7 +4,7 @@ Tags: shortcode, pagine figlie, categorie, rss, video
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.7
+Stable tag: 1.8
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -26,6 +26,7 @@ Ogni funzione è un modulo che si accende e si spegne in Staipa → Contenuti, d
 * **Anno e indirizzo**: `[current-year]` (anno in corso) e `[site_url]` (dominio del sito)
 * **Parametri dei feed**: `/feed/?rand` (ordine casuale) e `/feed/?count=5` (numero di articoli, fino a 500)
 * **Feed in testo semplice**: feed senza HTML, oppure in HTML con `/feed/?html`
+* **Hashtag per FS Poster**: `{hashtags}`, `{hashtags_categories}` e `{hashtags_tags}` con le iniziali maiuscole (#PensieroCritico), senza spazi né doppioni
 * **Ritocchi a Feedzy**: riassunto completo, un elemento a caso con `order=rand` in fondo all'indirizzo, descrizione senza HTML
 
 = Interruttore di emergenza =
@@ -39,6 +40,9 @@ In wp-config.php: `define( 'STAIPA_SPEGNI', 'contenuti' );` spegne tutto, `defin
 3. Se avevi i vecchi plugin separati, disattivali e cancellali: i moduli ne usano lo stesso codice, gli stessi shortcode e le stesse impostazioni. Finché un vecchio plugin è attivo, il modulo corrispondente resta fermo.
 
 == Changelog ==
+
+= 1.8 =
+* Nuovo modulo Hashtag per FS Poster: hashtag leggibili (iniziali maiuscole, niente spazi, apostrofi o simboli) e nessun doppione nello stesso messaggio.
 
 = 1.7 =
 * Le impostazioni sono nel menù **Staipa** della barra laterale dell'amministrazione (Staipa → …), che si apre su Staipa Git Updater. I vecchi indirizzi in Impostazioni e Strumenti portano alla pagina nuova; dopo il salvataggio compare di nuovo "Impostazioni salvate".

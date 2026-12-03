@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name: Staipa Contenuti
- * Description: Blocchi e shortcode per i contenuti, ognuno con il suo interruttore: albero delle pagine figlie, elenco e blocco delle categorie, siti amici, lettore di feed RSS, schede video, contenuto a tempo, leggi anche, compatibilità con i contenuti di Jetpack, anno e dominio, parametri dei feed, feed in testo semplice, ritocchi a Feedzy. Impostazioni e guida in Staipa → Contenuti.
- * Version: 1.7
+ * Description: Blocchi e shortcode per i contenuti, ognuno con il suo interruttore: albero delle pagine figlie, elenco e blocco delle categorie, siti amici, lettore di feed RSS, schede video, contenuto a tempo, leggi anche, compatibilità con i contenuti di Jetpack, anno e dominio, parametri dei feed, feed in testo semplice, ritocchi a Feedzy, hashtag per FS Poster. Impostazioni e guida in Staipa → Contenuti.
+ * Version: 1.8
  * Author: Stefano Giolo
  * Author URI: https://www.stefanogiolo.it
  * License: GPLv2 or later
@@ -114,6 +114,12 @@ final class Staipa_Contenuti {
 				'nome'        => 'Ritocchi a Feedzy',
 				'descrizione' => 'Per il plugin Feedzy RSS Feeds: riassunto completo, un elemento a caso con order=rand, descrizione senza HTML.',
 				'shortcode'   => 'order=rand',
+				'vecchio'     => '',
+			),
+			'hashtag-fs-poster' => array(
+				'nome'        => 'Hashtag per FS Poster',
+				'descrizione' => 'Per il plugin FS Poster: hashtag da categorie e tag con le iniziali maiuscole (#PensieroCritico), senza spazi né doppioni.',
+				'shortcode'   => '{hashtags}',
 				'vecchio'     => '',
 			),
 		);

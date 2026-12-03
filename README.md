@@ -16,6 +16,7 @@ Plugin WordPress che riunisce blocchi e shortcode per i contenuti. Ogni funzione
 | Anno e indirizzo | `[current-year]` `[site_url]` | Anno in corso (secondo il fuso del sito) e dominio del sito |
 | Parametri dei feed | `/feed/?rand` `/feed/?count=5` | Ordine casuale e numero di articoli (1-500) nei feed del sito |
 | Feed in testo semplice | `/feed/?html` | Feed senza HTML; con `?html` in HTML con i paragrafi |
+| Hashtag per FS Poster | `{hashtags}` | Per FS Poster: hashtag da categorie e tag con le iniziali maiuscole (#PensieroCritico), senza spazi né doppioni |
 | Ritocchi a Feedzy | `order=rand` | Per Feedzy RSS Feeds: riassunto completo, un elemento a caso, descrizione senza HTML |
 
 La guida completa di ogni modulo, con tutti gli attributi, è in *Staipa → Contenuti*.
