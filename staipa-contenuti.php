@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name: Staipa Contenuti
- * Description: Blocchi e shortcode per i contenuti, ognuno con il suo interruttore: albero delle pagine figlie, elenco e blocco delle categorie, siti amici, lettore di feed RSS, schede video, contenuto a tempo, leggi anche e compatibilità con i contenuti di Jetpack. Impostazioni e guida in Impostazioni → Staipa Contenuti.
- * Version: 1.5
+ * Description: Blocchi e shortcode per i contenuti, ognuno con il suo interruttore: albero delle pagine figlie, elenco e blocco delle categorie, siti amici, lettore di feed RSS, schede video, contenuto a tempo, leggi anche, compatibilità con i contenuti di Jetpack, anno e dominio, parametri dei feed, feed in testo semplice, ritocchi a Feedzy. Impostazioni e guida in Impostazioni → Staipa Contenuti.
+ * Version: 1.6
  * Author: Stefano Giolo
  * Author URI: https://www.stefanogiolo.it
  * License: GPLv2 or later
@@ -89,6 +89,30 @@ final class Staipa_Contenuti {
 				'descrizione' => 'Fa funzionare senza Jetpack i contenuti creati con Jetpack: gallerie a mosaico, slideshow, articoli correlati, carosello. Se Jetpack è attivo resta fermo da solo.',
 				'shortcode'   => '[staipa_related]',
 				'vecchio'     => 'staipa-dopo-jetpack/staipa-dopo-jetpack.php',
+			),
+			'shortcode-semplici' => array(
+				'nome'        => 'Anno e indirizzo',
+				'descrizione' => 'L\'anno in corso (tipico nel piè di pagina) e il dominio del sito.',
+				'shortcode'   => '[current-year] [site_url]',
+				'vecchio'     => '',
+			),
+			'parametri-feed'    => array(
+				'nome'        => 'Parametri dei feed',
+				'descrizione' => 'Negli indirizzi dei feed del sito: ?rand per l\'ordine casuale, ?count=N per il numero di articoli.',
+				'shortcode'   => '?rand ?count=N',
+				'vecchio'     => '',
+			),
+			'feed-testo'        => array(
+				'nome'        => 'Feed in testo semplice',
+				'descrizione' => 'Nei feed del sito riassunto e contenuto escono senza HTML; con ?html escono in HTML.',
+				'shortcode'   => '?html',
+				'vecchio'     => '',
+			),
+			'feedzy'            => array(
+				'nome'        => 'Ritocchi a Feedzy',
+				'descrizione' => 'Per il plugin Feedzy RSS Feeds: riassunto completo, un elemento a caso con order=rand, descrizione senza HTML.',
+				'shortcode'   => 'order=rand',
+				'vecchio'     => '',
 			),
 		);
 	}

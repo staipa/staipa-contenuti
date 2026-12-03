@@ -13,12 +13,16 @@ Plugin WordPress che riunisce blocchi e shortcode per i contenuti. Ogni funzione
 | Contenuto a tempo | `[staipa_timed_reveal at="2026-12-01 10:00"]…[/staipa_timed_reveal]` | Nasconde un testo fino a una data, con conto alla rovescia |
 | Leggi anche | `[staipa_leggi_anche numero="4" titolo="Leggi anche" colore="#0b5d8f"]` | Nella barra laterale degli articoli, ultimi articoli della stessa categoria principale |
 | Compatibilità contenuti Jetpack | `[staipa_related]` | Gallerie a mosaico, slideshow, articoli correlati e carosello senza Jetpack |
+| Anno e indirizzo | `[current-year]` `[site_url]` | Anno in corso (secondo il fuso del sito) e dominio del sito |
+| Parametri dei feed | `/feed/?rand` `/feed/?count=5` | Ordine casuale e numero di articoli (1-500) nei feed del sito |
+| Feed in testo semplice | `/feed/?html` | Feed senza HTML; con `?html` in HTML con i paragrafi |
+| Ritocchi a Feedzy | `order=rand` | Per Feedzy RSS Feeds: riassunto completo, un elemento a caso, descrizione senza HTML |
 
 La guida completa di ogni modulo, con tutti gli attributi, è in *Impostazioni → Staipa Contenuti*.
 
 ## Provenienza
 
-Riunisce i plugin separati *Staipa Child Pages Tree*, *Staipa Categories Shortcode*, *Staipa Custom Category Block*, *Staipa Friend Sites Shortcode*, *Staipa RSS Feed Reader*, *Staipa Video Cards (Local) — Classic*, *Staipa Timed Reveal* e *Staipa Dopo Jetpack*. Il modulo Leggi anche era invece uno snippet WPCode di staipa.it. Ogni modulo contiene il codice del plugin originale, con gli stessi shortcode e le stesse impostazioni. Finché il vecchio plugin è attivo il modulo resta fermo; dopo aver acceso il modulo, il vecchio plugin non si può riattivare (darebbe errore di funzioni duplicate, e WordPress blocca l'attivazione).
+Riunisce i plugin separati *Staipa Child Pages Tree*, *Staipa Categories Shortcode*, *Staipa Custom Category Block*, *Staipa Friend Sites Shortcode*, *Staipa RSS Feed Reader*, *Staipa Video Cards (Local) — Classic*, *Staipa Timed Reveal* e *Staipa Dopo Jetpack*. Il modulo Leggi anche era invece uno snippet WPCode di staipa.it; Anno e indirizzo, Parametri dei feed, Feed in testo semplice e Ritocchi a Feedzy erano codice scritto in `wp-config.php`. Ogni modulo contiene il codice del plugin originale, con gli stessi shortcode e le stesse impostazioni. Finché il vecchio plugin è attivo il modulo resta fermo; dopo aver acceso il modulo, il vecchio plugin non si può riattivare (darebbe errore di funzioni duplicate, e WordPress blocca l'attivazione).
 
 ## Interruttore di emergenza
 
