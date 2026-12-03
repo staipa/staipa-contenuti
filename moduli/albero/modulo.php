@@ -24,7 +24,7 @@ function staipa_child_pages_tree_shortcode($atts) {
     $atts = shortcode_atts(array(
         'parent_id' => absint($post->ID),
         'word_limit' => 500, // Limite predefinito di 500 parole
-        'link_color' => '#1982c4' // Nuovo colore predefinito
+        'link_color' => '' // vuoto: il colore dei link del tema
     ), $atts, 'child_pages_tree');
 
     // Recupera la pagina superiore
@@ -42,7 +42,7 @@ function staipa_child_pages_tree_shortcode($atts) {
     }
 
     // Genera il colore dei link se specificato
-    $link_color_style = 'style="color: ' . esc_attr($atts['link_color']) . ';"';
+    $link_color_style = '' !== trim((string) $atts['link_color']) ? 'style="color: ' . esc_attr($atts['link_color']) . ';"' : '';
 
     // Genera il link alla pagina superiore (se esiste)
     $output = '';
@@ -76,7 +76,7 @@ function staipa_generate_child_pages_list($pages, $parent_id, $level, $word_limi
             $header_tag = ($level == 0) ? 'h2' : 'h3'; // l'h1 è già il titolo della pagina
 
             $output .= '<div class="staipa-page-item" style="margin-left: 20px;">';
-            $output .= '<' . $header_tag . ' class="staipa-cpt-title staipa-cpt-level-' . ($level == 0 ? 0 : 1) . '"><a href="' . esc_url(get_permalink($page->ID)) . '" style="color: ' . esc_attr($link_color) . ';">' . esc_html($page->post_title) . '</a></' . $header_tag . '>';
+            $output .= '<' . $header_tag . ' class="staipa-cpt-title staipa-cpt-level-' . ($level == 0 ? 0 : 1) . '"><a href="' . esc_url(get_permalink($page->ID)) . '"' . ('' !== trim((string) $link_color) ? ' style="color: ' . esc_attr($link_color) . ';"' : '') . '>' . esc_html($page->post_title) . '</a></' . $header_tag . '>';
 
             if ($featured_image) {
                 $output .= '<div>' . $featured_image . '</div>';
@@ -86,8 +86,8 @@ function staipa_generate_child_pages_list($pages, $parent_id, $level, $word_limi
                 $output .= '<div class="staipa-excerpt">' . esc_html($content) . '</div>';
             }
 
-            $output .= '<div><a class="staipa-view-link" href="' . esc_url(get_permalink($page->ID)) . '" style="color: ' . esc_attr($link_color) . ';">Vai a vedere</a></div>';
-            $output .= '<div class="staipa-separator" style="border-top: 1px solid rgba(25, 130, 196, 0.3); margin-top: 10px; margin-bottom: 10px;"></div>';
+            $output .= '<div><a class="staipa-view-link" href="' . esc_url(get_permalink($page->ID)) . '"' . ('' !== trim((string) $link_color) ? ' style="color: ' . esc_attr($link_color) . ';"' : '') . '>Vai a vedere</a></div>';
+            $output .= '<div class="staipa-separator" style="border-top: 1px solid currentColor; opacity: 0.2; margin-top: 10px; margin-bottom: 10px;"></div>';
 
             $children = get_pages(array('child_of' => $page->ID, 'sort_column' => 'menu_order, post_title', 'sort_order' => 'ASC'));
             if (!empty($children)) {
@@ -136,7 +136,7 @@ function staipa_child_pages_tree_guide_row() {
             <summary style="cursor:pointer"><strong>Guida rapida</strong></summary>
             <p><code>[child_pages_tree]</code> mostra l'albero delle sottopagine della pagina in cui lo metti, con immagine, testo e link "Vai a vedere", più il link alla pagina superiore.</p>
             <p><code>[child_pages_tree parent_id="42"]</code> mostra le sottopagine di un'altra pagina (ID 42).</p>
-            <p><code>word_limit="100"</code> quante parole di testo mostrare per ogni pagina (500 se non lo indichi); <code>link_color="rgb(0, 0, 0)"</code> colore dei link.</p>
+            <p><code>word_limit="100"</code> quante parole di testo mostrare per ogni pagina (500 se non lo indichi); <code>link_color="rgb(0, 0, 0)"</code> colore dei link (se non lo indichi, quello del tema).</p>
         </details>
     </td></tr>
     <?php
