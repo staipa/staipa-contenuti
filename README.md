@@ -1,0 +1,39 @@
+# Staipa Contenuti
+
+Plugin WordPress che riunisce blocchi e shortcode per i contenuti. Ogni funzione è un **modulo** con il suo interruttore: quelli spenti non vengono caricati.
+
+| Modulo | Shortcode | Cosa fa |
+|---|---|---|
+| Albero delle pagine figlie | `[child_pages_tree]` | Sottopagine ad albero con immagine e inizio del testo |
+| Elenco delle categorie | `[staipa_categories]` | Categorie e sottocategorie con il numero di articoli |
+| Articoli di una categoria | `[staipa_category categories="12,34" days="7"]` | Articoli recenti di una o più categorie |
+| Siti amici | `[staipa_friend_sites]` | Siti amici (Link di WordPress) divisi per categoria |
+| Lettore di feed RSS | `[staipa_rss_feed url="…"]` | Contenuto di un feed RSS con cache e varie opzioni di formato |
+| Schede video | `[staipa_video_cards source="playlist" id="…"]` | Griglia di video con miniatura salvata sul sito |
+| Contenuto a tempo | `[staipa_timed_reveal at="2026-12-01 10:00"]…[/staipa_timed_reveal]` | Nasconde un testo fino a una data, con conto alla rovescia |
+| Compatibilità contenuti Jetpack | `[staipa_related]` | Gallerie a mosaico, slideshow, articoli correlati e carosello senza Jetpack |
+
+La guida completa di ogni modulo, con tutti gli attributi, è in *Impostazioni → Staipa Contenuti*.
+
+## Provenienza
+
+Riunisce i plugin separati *Staipa Child Pages Tree*, *Staipa Categories Shortcode*, *Staipa Custom Category Block*, *Staipa Friend Sites Shortcode*, *Staipa RSS Feed Reader*, *Staipa Video Cards (Local) — Classic*, *Staipa Timed Reveal* e *Staipa Dopo Jetpack*. Ogni modulo contiene il codice del plugin originale, con gli stessi shortcode e le stesse impostazioni. Finché il vecchio plugin è attivo il modulo resta fermo; dopo aver acceso il modulo, il vecchio plugin non si può riattivare (darebbe errore di funzioni duplicate, e WordPress blocca l'attivazione).
+
+## Interruttore di emergenza
+
+In `wp-config.php`:
+
+```php
+define( 'STAIPA_SPEGNI', 'contenuti' );               // spegne tutto il plugin
+define( 'STAIPA_SPEGNI', 'contenuti/schede-video' );  // spegne un solo modulo
+```
+
+Più voci separate da virgola; `tutti` spegne tutti i plugin Staipa.
+
+## Aggiornamenti
+
+Si aggiorna da GitHub con [Staipa Git Updater](https://github.com/staipa/staipa-git-updater) quando cambia il numero di `Version` nell'intestazione.
+
+## Licenza
+
+GPLv2 o successiva.

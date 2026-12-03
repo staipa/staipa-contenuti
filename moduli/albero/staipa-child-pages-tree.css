@@ -1,0 +1,81 @@
+.staipa-child-pages-tree {
+    list-style-type: none;
+    padding-left: 0;
+}
+
+.staipa-group {
+    margin-bottom: 20px;
+}
+
+.staipa-group-border {
+    width: 1px;
+    background-color: rgba(155, 81, 224, 0.3);
+}
+
+.staipa-child-pages-tree .staipa-cpt-level-0 {
+    line-height: 1.38;
+    margin-top: 0;
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+.staipa-child-pages-tree .staipa-cpt-level-1 {
+    line-height: 1.43;
+    margin-top: 0;
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.staipa-child-pages-tree .staipa-cpt-level-0 a,
+.staipa-child-pages-tree .staipa-cpt-level-1 a,
+.staipa-view-link,
+.staipa-parent-link a {
+    text-decoration: none;
+    color: #1982c4;
+}
+
+.staipa-child-pages-tree .staipa-cpt-level-0 a:hover,
+.staipa-child-pages-tree .staipa-cpt-level-1 a:hover,
+.staipa-view-link:hover,
+.staipa-parent-link a:hover {
+    color: #005177;
+}
+
+.staipa-child-pages-tree img.alignleft {
+    float: left;
+    margin-right: 10px;
+    max-width: 100px;
+    height: auto;
+}
+
+.staipa-excerpt {
+    margin-top: 10px;
+}
+
+.staipa-view-link {
+    text-decoration: none;
+    color: #1982c4;
+    clear: both;
+    display: block;
+    margin-top: 10px;
+}
+
+.staipa-separator {
+    border-top: 1px solid rgba(155, 81, 224, 0.3);
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+
+.staipa-parent-link {
+    font-size: 18px;
+    margin-bottom: 20px;
+}
+
+.staipa-parent-link a {
+    text-decoration: none;
+    color: #1982c4;
+}
+
+.staipa-parent-link a:hover {
+    color: #005177;
+}

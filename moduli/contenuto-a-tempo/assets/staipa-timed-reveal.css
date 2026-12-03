@@ -1,0 +1,26 @@
+/* Staipa Timed Reveal - minimal, discreto */
+.staipa-timed-reveal { margin: 1.25rem 0; }
+.staipa-timed-reveal .str-box {
+	border: 1px solid rgba(0,0,0,.12);
+	border-radius: 12px;
+	padding: 14px 16px;
+	box-shadow: 0 1px 6px rgba(0,0,0,.06);
+}
+.staipa-timed-reveal .str-label {
+	font-size: .95rem;
+	opacity: .85;
+	margin-bottom: 6px;
+}
+.staipa-timed-reveal .str-countdown {
+	font-size: 1.35rem;
+	font-weight: 700;
+	letter-spacing: .02em;
+}
+.staipa-timed-reveal .str-after-title {
+	margin: 0 0 .75rem 0;
+	font-weight: 700;
+}
+.staipa-timed-reveal.str-error {
+	border-left: 4px solid #c00;
+	padding-left: .75rem;
+}

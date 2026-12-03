@@ -1,0 +1,39 @@
+=== Staipa Contenuti ===
+Contributors: staipa
+Tags: shortcode, pagine figlie, categorie, rss, video
+Requires at least: 6.0
+Tested up to: 7.1
+Requires PHP: 7.4
+Stable tag: 1.0
+License: GPLv2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+
+Blocchi e shortcode per i contenuti, ognuno con il suo interruttore.
+
+== Description ==
+
+Ogni funzione è un modulo che si accende e si spegne in Impostazioni → Staipa Contenuti, dove c'è anche la guida completa di ognuno.
+
+* **Albero delle pagine figlie**: `[child_pages_tree]`
+* **Elenco delle categorie**: `[staipa_categories]`
+* **Articoli di una categoria**: `[staipa_category categories="12,34" days="7"]`
+* **Siti amici**: `[staipa_friend_sites]`
+* **Lettore di feed RSS**: `[staipa_rss_feed url="https://sito.it/feed/" items="3"]`
+* **Schede video**: `[staipa_video_cards source="playlist" id="..."]`
+* **Contenuto a tempo**: `[staipa_timed_reveal at="2026-12-01 10:00"]testo[/staipa_timed_reveal]`
+* **Compatibilità contenuti Jetpack**: gallerie a mosaico, slideshow, articoli correlati (`[staipa_related]`) e carosello senza Jetpack.
+
+= Interruttore di emergenza =
+
+In wp-config.php: `define( 'STAIPA_SPEGNI', 'contenuti' );` spegne tutto, `define( 'STAIPA_SPEGNI', 'contenuti/schede-video' );` un solo modulo. Più voci separate da virgola; `tutti` spegne tutti i plugin Staipa.
+
+== Installation ==
+
+1. Carica e attiva il plugin: all'inizio tutti i moduli sono spenti.
+2. In Impostazioni → Staipa Contenuti accendi i moduli che ti servono.
+3. Se avevi i vecchi plugin separati, disattivali e cancellali: i moduli ne usano lo stesso codice, gli stessi shortcode e le stesse impostazioni. Finché un vecchio plugin è attivo, il modulo corrispondente resta fermo.
+
+== Changelog ==
+
+= 1.0 =
+* Prima versione: riunisce Staipa Child Pages Tree 1.3, Categories Shortcode 1.10, Custom Category Block 1.7, Friend Sites Shortcode 1.5, RSS Feed Reader 3.6, Video Cards (Local) Classic 1.2.0, Timed Reveal 1.1 e Dopo Jetpack 1.0.2.

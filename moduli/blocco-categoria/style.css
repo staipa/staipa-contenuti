@@ -1,0 +1,41 @@
+/* Contenitore principale per gli articoli */
+.staipa-category-posts {
+    display: flex;
+    flex-direction: column;
+    gap: 60px; /* Aggiunge spaziatura simile a quella desiderata */
+    width: 80%;
+    max-width: 500px; /* Limita la larghezza massima a 500px */
+    margin: 0 auto; /* Centra il contenitore */
+    padding: 0; /* Rimuove il padding */
+}
+
+/* Stile per ciascun articolo */
+.staipa-post {
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 30px;
+    padding-top: 30px;
+}
+
+/* Titolo dell'articolo */
+.staipa-post h2 {
+    font-size: 2em;
+    margin-bottom: 20px;
+}
+
+/* Riassunto dell'articolo */
+.staipa-excerpt {
+    font-size: 1.2em;
+    margin-bottom: 20px;
+    color: #333;
+}
+
+/* Stile per il pulsante "Continua a leggere" */
+.staipa-read-more {
+    font-weight: bold;
+    text-decoration: none;
+    color: #0073aa;
+}
+
+.staipa-read-more:hover {
+    text-decoration: underline;
+}
