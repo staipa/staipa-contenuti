@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name: Staipa Contenuti
- * Description: Blocchi e shortcode per i contenuti, ognuno con il suo interruttore: albero delle pagine figlie, elenco e blocco delle categorie, siti amici, lettore di feed RSS, schede video, contenuto a tempo e compatibilità con i contenuti di Jetpack. Impostazioni e guida in Impostazioni → Staipa Contenuti.
- * Version: 1.0
+ * Description: Blocchi e shortcode per i contenuti, ognuno con il suo interruttore: albero delle pagine figlie, elenco e blocco delle categorie, siti amici, lettore di feed RSS, schede video, contenuto a tempo, leggi anche e compatibilità con i contenuti di Jetpack. Impostazioni e guida in Impostazioni → Staipa Contenuti.
+ * Version: 1.1
  * Author: Stefano Giolo
  * Author URI: https://www.stefanogiolo.it
  * License: GPLv2 or later
@@ -77,6 +77,12 @@ final class Staipa_Contenuti {
 				'descrizione' => 'Nasconde una parte di contenuto fino a una data e ora, mostrando un conto alla rovescia.',
 				'shortcode'   => '[staipa_timed_reveal]',
 				'vecchio'     => 'staipa-timed-reveal/staipa-timed-reveal.php',
+			),
+			'leggi-anche'       => array(
+				'nome'        => 'Leggi anche',
+				'descrizione' => 'Nella barra laterale degli articoli, gli ultimi articoli della stessa categoria principale con miniatura e titolo.',
+				'shortcode'   => '[staipa_leggi_anche]',
+				'vecchio'     => '',
 			),
 			'jetpack'           => array(
 				'nome'        => 'Compatibilità contenuti Jetpack',

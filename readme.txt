@@ -4,7 +4,7 @@ Tags: shortcode, pagine figlie, categorie, rss, video
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0
+Stable tag: 1.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -21,6 +21,7 @@ Ogni funzione è un modulo che si accende e si spegne in Impostazioni → Staipa
 * **Lettore di feed RSS**: `[staipa_rss_feed url="https://sito.it/feed/" items="3"]`
 * **Schede video**: `[staipa_video_cards source="playlist" id="..."]`
 * **Contenuto a tempo**: `[staipa_timed_reveal at="2026-12-01 10:00"]testo[/staipa_timed_reveal]`
+* **Leggi anche**: `[staipa_leggi_anche numero="4" colore="#0b5d8f"]` nella barra laterale degli articoli
 * **Compatibilità contenuti Jetpack**: gallerie a mosaico, slideshow, articoli correlati (`[staipa_related]`) e carosello senza Jetpack.
 
 = Interruttore di emergenza =
@@ -34,6 +35,9 @@ In wp-config.php: `define( 'STAIPA_SPEGNI', 'contenuti' );` spegne tutto, `defin
 3. Se avevi i vecchi plugin separati, disattivali e cancellali: i moduli ne usano lo stesso codice, gli stessi shortcode e le stesse impostazioni. Finché un vecchio plugin è attivo, il modulo corrispondente resta fermo.
 
 == Changelog ==
+
+= 1.1 =
+* Nuovo modulo Leggi anche (era uno snippet WPCode di staipa.it), con numero, titolo e colore come attributi.
 
 = 1.0 =
 * Prima versione: riunisce Staipa Child Pages Tree 1.3, Categories Shortcode 1.10, Custom Category Block 1.7, Friend Sites Shortcode 1.5, RSS Feed Reader 3.6, Video Cards (Local) Classic 1.2.0, Timed Reveal 1.1 e Dopo Jetpack 1.0.2.
