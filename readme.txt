@@ -4,7 +4,7 @@ Tags: shortcode, pagine figlie, categorie, rss, video
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.6.1
+Stable tag: 1.7
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -12,7 +12,7 @@ Blocchi e shortcode per i contenuti, ognuno con il suo interruttore.
 
 == Description ==
 
-Ogni funzione è un modulo che si accende e si spegne in Impostazioni → Staipa Contenuti, dove c'è anche la guida completa di ognuno.
+Ogni funzione è un modulo che si accende e si spegne in Staipa → Contenuti, dove c'è anche la guida completa di ognuno.
 
 * **Albero delle pagine figlie**: `[child_pages_tree]`
 * **Elenco delle categorie**: `[staipa_categories]`
@@ -35,10 +35,13 @@ In wp-config.php: `define( 'STAIPA_SPEGNI', 'contenuti' );` spegne tutto, `defin
 == Installation ==
 
 1. Carica e attiva il plugin: all'inizio tutti i moduli sono spenti.
-2. In Impostazioni → Staipa Contenuti accendi i moduli che ti servono.
+2. In Staipa → Contenuti accendi i moduli che ti servono.
 3. Se avevi i vecchi plugin separati, disattivali e cancellali: i moduli ne usano lo stesso codice, gli stessi shortcode e le stesse impostazioni. Finché un vecchio plugin è attivo, il modulo corrispondente resta fermo.
 
 == Changelog ==
+
+= 1.7 =
+* Le impostazioni sono nel menù **Staipa** della barra laterale dell'amministrazione (Staipa → …), che si apre su Staipa Git Updater. I vecchi indirizzi in Impostazioni e Strumenti portano alla pagina nuova; dopo il salvataggio compare di nuovo "Impostazioni salvate".
 
 = 1.6.1 =
 * Feed in testo semplice: i filtri si agganciano dopo tema e plugin, così nessun altro filtro rimette i tag HTML (es. il paragrafo intorno al riassunto).

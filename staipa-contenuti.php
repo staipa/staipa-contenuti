@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name: Staipa Contenuti
- * Description: Blocchi e shortcode per i contenuti, ognuno con il suo interruttore: albero delle pagine figlie, elenco e blocco delle categorie, siti amici, lettore di feed RSS, schede video, contenuto a tempo, leggi anche, compatibilità con i contenuti di Jetpack, anno e dominio, parametri dei feed, feed in testo semplice, ritocchi a Feedzy. Impostazioni e guida in Impostazioni → Staipa Contenuti.
- * Version: 1.6.1
+ * Description: Blocchi e shortcode per i contenuti, ognuno con il suo interruttore: albero delle pagine figlie, elenco e blocco delle categorie, siti amici, lettore di feed RSS, schede video, contenuto a tempo, leggi anche, compatibilità con i contenuti di Jetpack, anno e dominio, parametri dei feed, feed in testo semplice, ritocchi a Feedzy. Impostazioni e guida in Staipa → Contenuti.
+ * Version: 1.7
  * Author: Stefano Giolo
  * Author URI: https://www.stefanogiolo.it
  * License: GPLv2 or later
@@ -16,6 +16,8 @@
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
+
+require_once __DIR__ . '/staipa-menu.php';
 
 final class Staipa_Contenuti {
 
@@ -199,7 +201,7 @@ final class Staipa_Contenuti {
 	}
 
 	public static function menu() {
-		add_options_page( 'Staipa Contenuti', 'Staipa Contenuti', 'manage_options', self::PAGE, array( __CLASS__, 'pagina' ) );
+		Staipa_Menu::pagina( 'Staipa Contenuti', 'Contenuti', 'manage_options', self::PAGE, array( __CLASS__, 'pagina' ), 10 );
 	}
 
 	public static function registra() {
@@ -238,7 +240,7 @@ final class Staipa_Contenuti {
 	}
 
 	public static function url() {
-		return admin_url( 'options-general.php?page=' . self::PAGE );
+		return admin_url( 'admin.php?page=' . self::PAGE );
 	}
 
 	public static function pagina() {

@@ -18,7 +18,7 @@ Plugin WordPress che riunisce blocchi e shortcode per i contenuti. Ogni funzione
 | Feed in testo semplice | `/feed/?html` | Feed senza HTML; con `?html` in HTML con i paragrafi |
 | Ritocchi a Feedzy | `order=rand` | Per Feedzy RSS Feeds: riassunto completo, un elemento a caso, descrizione senza HTML |
 
-La guida completa di ogni modulo, con tutti gli attributi, è in *Impostazioni → Staipa Contenuti*.
+La guida completa di ogni modulo, con tutti gli attributi, è in *Staipa → Contenuti*.
 
 ## Provenienza
 
@@ -34,6 +34,10 @@ define( 'STAIPA_SPEGNI', 'contenuti/schede-video' );  // spegne un solo modulo
 ```
 
 Più voci separate da virgola; `tutti` spegne tutti i plugin Staipa.
+
+## Menù Staipa
+
+Le impostazioni sono nella voce **Staipa** della barra laterale dell'amministrazione, condivisa da tutti i plugin Staipa e aperta su Staipa Git Updater. Il menù è nel file `staipa-menu.php`, uguale in ogni plugin: vale la prima copia caricata. I vecchi indirizzi (Impostazioni → …, Strumenti → …) portano alla pagina nuova.
 
 ## Aggiornamenti
 
