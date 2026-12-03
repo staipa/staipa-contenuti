@@ -12,9 +12,15 @@ if ( ! defined( 'ABSPATH' ) ) {
 final class Staipa_Feed_Testo {
 
 	public static function init() {
+		// Registrati a wp_loaded, cioè dopo tema e plugin: tra i filtri con la stessa priorità
+		// questi girano per ultimi, così nessun altro filtro rimette tag HTML dopo averli tolti.
+		add_action( 'wp_loaded', array( __CLASS__, 'aggancia' ) );
+		add_action( 'after_plugin_row_' . plugin_basename( __FILE__ ), array( __CLASS__, 'guide_row' ) );
+	}
+
+	public static function aggancia() {
 		add_filter( 'the_excerpt_rss', array( __CLASS__, 'testo' ) );
 		add_filter( 'the_content_feed', array( __CLASS__, 'testo' ) );
-		add_action( 'after_plugin_row_' . plugin_basename( __FILE__ ), array( __CLASS__, 'guide_row' ) );
 	}
 
 	public static function testo( $content ) {

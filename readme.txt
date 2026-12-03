@@ -4,7 +4,7 @@ Tags: shortcode, pagine figlie, categorie, rss, video
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.6
+Stable tag: 1.6.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -39,6 +39,9 @@ In wp-config.php: `define( 'STAIPA_SPEGNI', 'contenuti' );` spegne tutto, `defin
 3. Se avevi i vecchi plugin separati, disattivali e cancellali: i moduli ne usano lo stesso codice, gli stessi shortcode e le stesse impostazioni. Finché un vecchio plugin è attivo, il modulo corrispondente resta fermo.
 
 == Changelog ==
+
+= 1.6.1 =
+* Feed in testo semplice: i filtri si agganciano dopo tema e plugin, così nessun altro filtro rimette i tag HTML (es. il paragrafo intorno al riassunto).
 
 = 1.6 =
 * Nuovi moduli, presi dal codice che stava in wp-config.php: Anno e indirizzo (`[current-year]`, `[site_url]`), Parametri dei feed (`?rand`, `?count`), Feed in testo semplice (`?html`), Ritocchi a Feedzy.
