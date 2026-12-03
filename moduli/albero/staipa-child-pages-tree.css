@@ -9,7 +9,8 @@
 
 .staipa-group-border {
     width: 1px;
-    background-color: rgba(155, 81, 224, 0.3);
+    background-color: rgba(128, 128, 128, 0.3);
+    background-color: color-mix(in srgb, currentColor 25%, transparent);
 }
 
 .staipa-child-pages-tree .staipa-cpt-level-0 {
@@ -31,15 +32,9 @@
 .staipa-view-link,
 .staipa-parent-link a {
     text-decoration: none;
-    color: #1982c4;
 }
 
-.staipa-child-pages-tree .staipa-cpt-level-0 a:hover,
-.staipa-child-pages-tree .staipa-cpt-level-1 a:hover,
-.staipa-view-link:hover,
-.staipa-parent-link a:hover {
-    color: #005177;
-}
+/* Colore dei link e del passaggio del mouse: quelli del tema (o link_color nello shortcode). */
 
 .staipa-child-pages-tree img.alignleft {
     float: left;
@@ -54,14 +49,14 @@
 
 .staipa-view-link {
     text-decoration: none;
-    color: #1982c4;
     clear: both;
     display: block;
     margin-top: 10px;
 }
 
 .staipa-separator {
-    border-top: 1px solid rgba(155, 81, 224, 0.3);
+    border-top: 1px solid rgba(128, 128, 128, 0.3);
+    border-top-color: color-mix(in srgb, currentColor 25%, transparent);
     margin-top: 10px;
     margin-bottom: 10px;
 }
@@ -73,9 +68,4 @@
 
 .staipa-parent-link a {
     text-decoration: none;
-    color: #1982c4;
-}
-
-.staipa-parent-link a:hover {
-    color: #005177;
 }

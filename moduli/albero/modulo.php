@@ -67,7 +67,7 @@ function staipa_generate_child_pages_list($pages, $parent_id, $level, $word_limi
     $output = '';
 
     $output .= '<div class="staipa-group" style="position: relative; margin-left: ' . ($level * 20) . 'px;">';
-    $output .= '<div class="staipa-group-border" style="border-left: 1px solid rgba(25, 130, 196, 0.3); position: absolute; top: 0; bottom: 0; left: 0; width: 1px;"></div>';
+    $output .= '<div class="staipa-group-border" style="position: absolute; top: 0; bottom: 0; left: 0; width: 1px;"></div>';
 
     foreach ($pages as $page) {
         if ($page->post_parent == $parent_id) {
@@ -87,7 +87,7 @@ function staipa_generate_child_pages_list($pages, $parent_id, $level, $word_limi
             }
 
             $output .= '<div><a class="staipa-view-link" href="' . esc_url(get_permalink($page->ID)) . '"' . ('' !== trim((string) $link_color) ? ' style="color: ' . esc_attr($link_color) . ';"' : '') . '>Vai a vedere</a></div>';
-            $output .= '<div class="staipa-separator" style="border-top: 1px solid currentColor; opacity: 0.2; margin-top: 10px; margin-bottom: 10px;"></div>';
+            $output .= '<div class="staipa-separator"></div>';
 
             $children = get_pages(array('child_of' => $page->ID, 'sort_column' => 'menu_order, post_title', 'sort_order' => 'ASC'));
             if (!empty($children)) {
