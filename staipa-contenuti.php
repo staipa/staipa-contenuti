@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Staipa Contenuti
  * Description: Blocchi e shortcode per i contenuti, ognuno con il suo interruttore: albero delle pagine figlie, elenco e blocco delle categorie, siti amici, lettore di feed RSS, schede video, contenuto a tempo, leggi anche, compatibilità con i contenuti di Jetpack, anno e dominio, parametri dei feed, feed in testo semplice, ritocchi a Feedzy, hashtag per FS Poster. Impostazioni e guida in Staipa → Contenuti.
- * Version: 1.8
+ * Version: 1.9
  * Author: Stefano Giolo
  * Author URI: https://www.stefanogiolo.it
  * License: GPLv2 or later
@@ -63,7 +63,7 @@ final class Staipa_Contenuti {
 			),
 			'feed-rss'          => array(
 				'nome'        => 'Lettore di feed RSS',
-				'descrizione' => 'Mostra il contenuto di un feed RSS, con cache, immagini, modalità compatta e scorrimento interno.',
+				'descrizione' => 'Mostra il contenuto di un feed RSS, con cache, immagini, modalità compatta e scorrimento interno; con filtra="…" solo gli articoli che contengono una frase (es. il tuo nome), ricordati anche quando escono dal feed.',
 				'shortcode'   => '[staipa_rss_feed]',
 				'vecchio'     => 'staipa-rss-feed/staipa-rss-feed.php',
 			),

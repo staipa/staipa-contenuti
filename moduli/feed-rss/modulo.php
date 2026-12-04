@@ -155,6 +155,29 @@ function staipa_clean_feed_content($content) {
     return trim($content);
 }
 
+/**
+ * Un elemento del feed come array semplice (titolo, link, data, autore, immagini, contenuto),
+ * da poter salvare nel database e mostrare anche quando non è più nel feed.
+ */
+function staipa_rss_record($item) {
+    $thumb = '';
+    $media_content = $item->get_item_tags(SIMPLEPIE_NAMESPACE_MEDIARSS, 'content');
+    if (!empty($media_content[0]['attribs']['']['url'])) {
+        $thumb = $media_content[0]['attribs']['']['url'];
+    }
+    $enclosure = $item->get_enclosure();
+    $author_obj = $item->get_author();
+    return array(
+        'title'     => (string) $item->get_title(),
+        'link'      => (string) $item->get_permalink(),
+        'date'      => (int) $item->get_date('U'),
+        'author'    => $author_obj ? (string) $author_obj->get_name() : '',
+        'thumb'     => (string) $thumb,
+        'enclosure' => ($enclosure && $enclosure->get_thumbnail()) ? (string) $enclosure->get_thumbnail() : '',
+        'content'   => (string) $item->get_content(),
+    );
+}
+
 // Funzione principale shortcode
 function display_rss_feed($atts) {
     $atts = shortcode_atts(
@@ -173,7 +196,8 @@ function display_rss_feed($atts) {
             'scroll' => 'false',
             'max_height' => '400',
             'order' => 'desc',
-            'link_label' => "Vai all'articolo originale"
+            'link_label' => "Vai all'articolo originale",
+            'filtra' => ''
         ),
         $atts,
         'staipa_rss_feed'
@@ -236,8 +260,10 @@ function display_rss_feed($atts) {
         'scroll' => $is_scrollable,
         'max_height' => $max_height,
         'order' => $order,
-            'link_label' => (string) $atts['link_label']
+            'link_label' => (string) $atts['link_label'],
+        'filtra' => (string) $atts['filtra']
     )));
+    $filtra = trim((string) $atts['filtra']);
 
     if ($use_cache) {
         $cached_feed = get_transient($cache_key);
@@ -267,16 +293,40 @@ function display_rss_feed($atts) {
 
     $total_items = $rss->get_item_quantity();
 
-    if ($total_items <= 0) {
+    // Gli elementi del feed diventano semplici array: così si possono filtrare e ricordare.
+    $records = array();
+    foreach ($rss->get_items(0, $total_items) as $item) {
+        $records[] = staipa_rss_record($item);
+    }
+
+    if ($filtra !== '') {
+        // Solo gli articoli che contengono la frase (titolo o testo). Quelli trovati restano
+        // salvati: il feed mostra solo gli ultimi post, così i più vecchi non spariscono.
+        $records = array_values(array_filter($records, function ($r) use ($filtra) {
+            return stripos(wp_strip_all_tags($r['title'] . ' ' . $r['content']), $filtra) !== false;
+        }));
+        $memoria_key = 'staipa_rss_match_' . md5($atts['url'] . '|' . $filtra);
+        $memoria = get_option($memoria_key, array());
+        $memoria = is_array($memoria) ? $memoria : array();
+        foreach ($records as $r) {
+            $memoria[$r['link']] = $r;
+        }
+        uasort($memoria, function ($a, $b) {
+            return $b['date'] <=> $a['date'];
+        });
+        $memoria = array_slice($memoria, 0, 200, true);
+        update_option($memoria_key, $memoria, false);
+        $records = array_values($memoria);
+    }
+
+    if (empty($records)) {
         return '<div class="rss-feed">Nessun elemento trovato nel feed RSS.</div>';
     }
 
     if ($order === 'asc') {
-        $rss_items = $rss->get_items(0, $total_items);
-        $rss_items = array_reverse($rss_items);
-        $rss_items = array_slice($rss_items, 0, $items_limit);
+        $records = array_slice(array_reverse($records), 0, $items_limit);
     } else {
-        $rss_items = $rss->get_items(0, $items_limit);
+        $records = array_slice($records, 0, $items_limit);
     }
 
     $wrapper_classes = array('rss-feed');
@@ -297,7 +347,7 @@ function display_rss_feed($atts) {
 
     $output .= '>';
 
-    foreach ($rss_items as $item) {
+    foreach ($records as $item) {
         $item_classes = array('rss-item');
 
         if ($is_widget) {
@@ -306,18 +356,13 @@ function display_rss_feed($atts) {
 
         $output .= '<div class="' . esc_attr(implode(' ', $item_classes)) . '">';
 
-        $title = $item->get_title();
-        $permalink = $item->get_permalink();
+        $title = $item['title'];
+        $permalink = $item['link'];
 
         $output .= '<h3 class="rss-title"><a href="' . esc_url($permalink) . '">' . esc_html($title) . '</a></h3>';
 
         // Immagine principale da media:content
-        $thumbnail = '';
-        $media_content = $item->get_item_tags(SIMPLEPIE_NAMESPACE_MEDIARSS, 'content');
-
-        if (!empty($media_content[0]['attribs']['']['url'])) {
-            $thumbnail = $media_content[0]['attribs']['']['url'];
-        }
+        $thumbnail = $item['thumb'];
 
         if ($show_image && !empty($thumbnail)) {
             $output .= '<div class="rss-featured-image"><img src="' . esc_url($thumbnail) . '" alt="' . esc_attr($title) . '" loading="lazy" /></div>';
@@ -328,14 +373,12 @@ function display_rss_feed($atts) {
             $meta_parts = array();
 
             if ($show_author) {
-                $author_obj = $item->get_author();
-                $author = $author_obj ? $author_obj->get_name() : 'Autore sconosciuto';
+                $author = $item['author'] !== '' ? $item['author'] : 'Autore sconosciuto';
                 $meta_parts[] = 'di ' . esc_html($author);
             }
 
             if ($show_date) {
-                $pub_date_raw = $item->get_date();
-                $pub_date = $pub_date_raw ? staipa_format_date_italian($pub_date_raw) : 'Data sconosciuta';
+                $pub_date = $item['date'] ? staipa_format_date_italian(gmdate('Y-m-d H:i:s', $item['date'])) : 'Data sconosciuta';
                 $meta_parts[] = esc_html($pub_date);
             }
 
@@ -343,15 +386,11 @@ function display_rss_feed($atts) {
         }
 
         // Immagine enclosure solo se non c’è già la thumbnail
-        if ($show_image && empty($thumbnail)) {
-            $enclosure = $item->get_enclosure();
-
-            if ($enclosure && $enclosure->get_thumbnail()) {
-                $output .= '<div class="rss-image"><img src="' . esc_url($enclosure->get_thumbnail()) . '" alt="' . esc_attr($title) . '" loading="lazy" /></div>';
-            }
+        if ($show_image && empty($thumbnail) && $item['enclosure'] !== '') {
+            $output .= '<div class="rss-image"><img src="' . esc_url($item['enclosure']) . '" alt="' . esc_attr($title) . '" loading="lazy" /></div>';
         }
 
-        $raw_content = $item->get_content();
+        $raw_content = $item['content'];
         $clean_content = staipa_clean_feed_content($raw_content);
 
         if ($format === 'html' && !$is_widget) {
@@ -569,6 +608,7 @@ function staipa_rss_feed_guide_row() {
             <p><code>[staipa_rss_feed url="https://sito.it/feed/" items="3"]</code> mostra gli ultimi articoli di un feed.</p>
             <p><strong>Aspetto:</strong> <code>format="html"</code> testo completo, <code>format="plain"</code> testo semplice tagliato a <code>words_limit="50"</code> parole; <code>show_image="false"</code> senza immagini; <code>show_author="false"</code> e <code>show_date="false"</code> nascondono autore e data; <code>order="asc"</code> dal più vecchio.</p>
             <p><strong>Riquadro compatto:</strong> <code>widget="true"</code> mostra schede piccole; con <code>scroll="true" max_height="400"</code> diventano una colonna scorrevole.</p>
+            <p><strong>Solo alcuni articoli:</strong> <code>filtra="Stefano Giolo"</code> mostra solo gli articoli che contengono quella frase nel titolo o nel testo. Gli articoli trovati restano salvati sul sito, così compaiono anche quando non sono più tra gli ultimi del feed (utile per raccogliere i propri pezzi in una pubblicazione con più autori).</p>
             <p><strong>Cache:</strong> <code>cache_duration="43200"</code> secondi (12 ore). Se le pagine del sito sono già in cache, valori bassi non servono: il contenuto resta quello salvato nella pagina. Se il feed non risponde viene mostrata l'ultima copia buona e si riprova dopo 30 minuti.</p>
         </details>
     </td></tr>

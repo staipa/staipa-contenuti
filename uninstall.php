@@ -13,7 +13,7 @@ foreach ( array( 'staipa_contenuti', 'staipa_categories_cache_ver', 'svc_cache_g
 delete_transient( 'staipa_friend_sites_html' );
 
 // Opzioni e transient con nome variabile (una per feed, playlist, video o articolo).
-staipa_contenuti_cancella_prefissi( array( 'staipa_rss_last_', 'svc_classic_last_', '_transient_staipa_categories_', '_transient_timeout_staipa_categories_', '_transient_rss_feed_', '_transient_timeout_rss_feed_', '_transient_staipa_rel_', '_transient_timeout_staipa_rel_', '_transient_svc_', '_transient_timeout_svc_' ) );
+staipa_contenuti_cancella_prefissi( array( 'staipa_rss_last_', 'staipa_rss_match_', 'svc_classic_last_', '_transient_staipa_categories_', '_transient_timeout_staipa_categories_', '_transient_rss_feed_', '_transient_timeout_rss_feed_', '_transient_staipa_rel_', '_transient_timeout_staipa_rel_', '_transient_svc_', '_transient_timeout_svc_' ) );
 
 wp_clear_scheduled_hook( 'svc_refresh_thumbs' );
 
