@@ -396,7 +396,9 @@ function display_rss_feed($atts) {
         if ($format === 'html' && !$is_widget) {
             $output .= '<div class="rss-content">' . wp_kses_post($clean_content) . '</div>';
         } else {
-            $plain_text = wp_strip_all_tags($clean_content);
+            // Uno spazio dopo paragrafi e a capo, perché le parole di righe diverse non si attacchino.
+            $plain_text = wp_strip_all_tags(preg_replace('#(</(p|div|h[1-6]|li|blockquote)>|<br\s*/?>)#i', '$1 ', $clean_content));
+            $plain_text = trim(preg_replace('/\s+/u', ' ', $plain_text));
             $plain_text = html_entity_decode($plain_text, ENT_QUOTES | ENT_HTML5, 'UTF-8');
             $plain_text_limited = staipa_limit_words($plain_text, $words_limit);
             $output .= '<div class="rss-content">' . esc_html($plain_text_limited) . '</div>';

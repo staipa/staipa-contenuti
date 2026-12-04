@@ -4,7 +4,7 @@ Tags: shortcode, pagine figlie, categorie, rss, video
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.9
+Stable tag: 1.9.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -40,6 +40,9 @@ In wp-config.php: `define( 'STAIPA_SPEGNI', 'contenuti' );` spegne tutto, `defin
 3. Se avevi i vecchi plugin separati, disattivali e cancellali: i moduli ne usano lo stesso codice, gli stessi shortcode e le stesse impostazioni. Finché un vecchio plugin è attivo, il modulo corrispondente resta fermo.
 
 == Changelog ==
+
+= 1.9.1 =
+* Lettore di feed RSS, testo semplice: le parole di paragrafi diversi non si attaccano più.
 
 = 1.9 =
 * Lettore di feed RSS: nuova opzione filtra="…" che mostra solo gli articoli con quella frase nel titolo o nel testo; gli articoli trovati restano salvati sul sito anche quando escono dal feed (per raccogliere i propri pezzi in una pubblicazione con più autori, es. una newsletter Substack).
