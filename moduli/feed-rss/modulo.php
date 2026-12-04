@@ -197,7 +197,8 @@ function display_rss_feed($atts) {
             'max_height' => '400',
             'order' => 'desc',
             'link_label' => "Vai all'articolo originale",
-            'filtra' => ''
+            'filtra' => '',
+            'ricorda' => 'false'
         ),
         $atts,
         'staipa_rss_feed'
@@ -261,9 +262,12 @@ function display_rss_feed($atts) {
         'max_height' => $max_height,
         'order' => $order,
             'link_label' => (string) $atts['link_label'],
-        'filtra' => (string) $atts['filtra']
+        'filtra' => (string) $atts['filtra'],
+        'ricorda' => (string) $atts['ricorda']
     )));
     $filtra = trim((string) $atts['filtra']);
+    // Con un filtro gli articoli trovati si ricordano sempre; senza, solo se richiesto (ricorda="true").
+    $ricorda = $filtra !== '' || filter_var($atts['ricorda'], FILTER_VALIDATE_BOOLEAN);
 
     if ($use_cache) {
         $cached_feed = get_transient($cache_key);
@@ -300,11 +304,14 @@ function display_rss_feed($atts) {
     }
 
     if ($filtra !== '') {
-        // Solo gli articoli che contengono la frase (titolo o testo). Quelli trovati restano
-        // salvati: il feed mostra solo gli ultimi post, così i più vecchi non spariscono.
+        // Solo gli articoli che contengono la frase (titolo o testo).
         $records = array_values(array_filter($records, function ($r) use ($filtra) {
             return stripos(wp_strip_all_tags($r['title'] . ' ' . $r['content']), $filtra) !== false;
         }));
+    }
+
+    if ($ricorda) {
+        // Gli articoli trovati restano salvati: il feed mostra solo gli ultimi post, così i più vecchi non spariscono.
         $memoria_key = 'staipa_rss_match_' . md5($atts['url'] . '|' . $filtra);
         $memoria = get_option($memoria_key, array());
         $memoria = is_array($memoria) ? $memoria : array();
@@ -610,7 +617,7 @@ function staipa_rss_feed_guide_row() {
             <p><code>[staipa_rss_feed url="https://sito.it/feed/" items="3"]</code> mostra gli ultimi articoli di un feed.</p>
             <p><strong>Aspetto:</strong> <code>format="html"</code> testo completo, <code>format="plain"</code> testo semplice tagliato a <code>words_limit="50"</code> parole; <code>show_image="false"</code> senza immagini; <code>show_author="false"</code> e <code>show_date="false"</code> nascondono autore e data; <code>order="asc"</code> dal più vecchio.</p>
             <p><strong>Riquadro compatto:</strong> <code>widget="true"</code> mostra schede piccole; con <code>scroll="true" max_height="400"</code> diventano una colonna scorrevole.</p>
-            <p><strong>Solo alcuni articoli:</strong> <code>filtra="Stefano Giolo"</code> mostra solo gli articoli che contengono quella frase nel titolo o nel testo. Gli articoli trovati restano salvati sul sito, così compaiono anche quando non sono più tra gli ultimi del feed (utile per raccogliere i propri pezzi in una pubblicazione con più autori).</p>
+            <p><strong>Solo alcuni articoli:</strong> <code>filtra="Stefano Giolo"</code> mostra solo gli articoli che contengono quella frase nel titolo o nel testo. Gli articoli trovati restano salvati sul sito, così compaiono anche quando non sono più tra gli ultimi del feed (utile per raccogliere i propri pezzi in una pubblicazione con più autori). Senza filtro, <code>ricorda="true"</code> fa lo stesso con tutti gli articoli del feed (es. il feed della propria pagina autore).</p>
             <p><strong>Cache:</strong> <code>cache_duration="43200"</code> secondi (12 ore). Se le pagine del sito sono già in cache, valori bassi non servono: il contenuto resta quello salvato nella pagina. Se il feed non risponde viene mostrata l'ultima copia buona e si riprova dopo 30 minuti.</p>
         </details>
     </td></tr>
