@@ -95,8 +95,6 @@ function staipa_generate_child_pages_list($pages, $parent_id, $level, $word_limi
             if (!empty($children)) {
                 $output .= staipa_generate_child_pages_list($children, $page->ID, $level + 1, $word_limit, $link_color);
             }
-
-            $output .= '</div>';
         }
     }
 
@@ -123,7 +121,7 @@ function staipa_get_truncated_content($post_id, $word_limit) {
         staipa_cpt_raccogli_paragrafi(parse_blocks($post->post_content), $paragrafi);
     } else {
         foreach (preg_split('/\n\s*\n|<\/p>/i', $post->post_content) as $pezzo) {
-            $t = trim(preg_replace('/\s+/u', ' ', wp_strip_all_tags(strip_shortcodes($pezzo))));
+            $t = trim(preg_replace('/\s+/u', ' ', wp_strip_all_tags(strip_shortcodes(preg_replace('/<br\s*\/?>/i', ' ', $pezzo)))));
             if ('' !== $t) {
                 $paragrafi[] = $t;
             }
@@ -155,7 +153,7 @@ function staipa_cpt_raccogli_paragrafi($blocchi, &$out) {
         $nome = isset($b['blockName']) ? (string) $b['blockName'] : '';
         if (in_array($nome, array('core/paragraph', 'core/list-item'), true) || ('' === $nome && '' !== trim((string) $b['innerHTML']))) {
             $html = 'core/list-item' === $nome ? $b['innerHTML'] : implode('', array_filter($b['innerContent'], 'is_string'));
-            $t = trim(preg_replace('/\s+/u', ' ', html_entity_decode(wp_strip_all_tags(strip_shortcodes($html)), ENT_QUOTES, 'UTF-8')));
+            $t = trim(preg_replace('/\s+/u', ' ', html_entity_decode(wp_strip_all_tags(strip_shortcodes(preg_replace('/<br\s*\/?>/i', ' ', $html))), ENT_QUOTES, 'UTF-8')));
             if ('' !== $t && !preg_match('/^\[.*\]$/', $t)) {
                 $out[] = $t;
             }

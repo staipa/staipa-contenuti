@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Staipa Contenuti
  * Description: Blocchi e shortcode per i contenuti, ognuno con il suo interruttore: albero delle pagine figlie, elenco e blocco delle categorie, siti amici, lettore di feed RSS, schede video, contenuto a tempo, leggi anche, compatibilità con i contenuti di Jetpack, anno e dominio, parametri dei feed, feed in testo semplice, ritocchi a Feedzy, hashtag per FS Poster. Impostazioni e guida in Staipa → Contenuti.
- * Version: 1.10
+ * Version: 1.10.1
  * Author: Stefano Giolo
  * Author URI: https://www.stefanogiolo.it
  * License: GPLv2 or later
