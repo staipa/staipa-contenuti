@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Staipa Contenuti
  * Description: Blocchi e shortcode per i contenuti, ognuno con il suo interruttore: albero delle pagine figlie, elenco e blocco delle categorie, siti amici, lettore di feed RSS, schede video, contenuto a tempo, leggi anche, compatibilità con i contenuti di Jetpack, anno e dominio, parametri dei feed, feed in testo semplice, ritocchi a Feedzy, hashtag per FS Poster. Impostazioni e guida in Staipa → Contenuti.
- * Version: 1.9.2
+ * Version: 1.10
  * Author: Stefano Giolo
  * Author URI: https://www.stefanogiolo.it
  * License: GPLv2 or later
@@ -39,7 +39,7 @@ final class Staipa_Contenuti {
 		return array(
 			'albero'            => array(
 				'nome'        => 'Albero delle pagine figlie',
-				'descrizione' => 'Elenco ad albero delle pagine figlie, con titolo, immagine in evidenza e inizio del testo.',
+				'descrizione' => 'Elenco ad albero delle pagine figlie, a schede: immagine in evidenza, titolo, riassunto della pagina, inizio del testo diviso in paragrafi e link "Vai a vedere", con i colori del tema.',
 				'shortcode'   => '[child_pages_tree]',
 				'vecchio'     => 'staipa-child-pages-tree/staipa-child-pages-tree.php',
 			),

@@ -1,71 +1,120 @@
+/* Albero delle pagine figlie. Colori: quelli del tema (link, testo, bordi in trasparenza);
+   link_color nello shortcode li sostituisce solo per i link. */
+
 .staipa-child-pages-tree {
     list-style-type: none;
     padding-left: 0;
+    margin-top: 1.5rem;
 }
 
 .staipa-group {
-    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
 }
 
-.staipa-group-border {
-    width: 1px;
-    background-color: rgba(128, 128, 128, 0.3);
-    background-color: color-mix(in srgb, currentColor 25%, transparent);
+.staipa-group .staipa-group {
+    margin-top: 1rem;
+    padding-left: 1.25rem;
+    border-left: 2px solid rgba(128, 128, 128, 0.3);
+    border-left-color: color-mix(in srgb, currentColor 18%, transparent);
+}
+
+.staipa-page-item {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem 1.25rem;
+    align-items: start;
+    padding: 1.25rem;
+    border: 1px solid rgba(128, 128, 128, 0.25);
+    border-color: color-mix(in srgb, currentColor 14%, transparent);
+    border-radius: 12px;
+}
+
+.staipa-page-item.staipa-has-thumb {
+    grid-template-columns: 140px 1fr;
+}
+
+.staipa-page-item > .staipa-group {
+    grid-column: 1 / -1;
+}
+
+.staipa-cpt-thumb {
+    display: block;
+    line-height: 0;
+}
+
+.staipa-cpt-thumb img,
+.staipa-cpt-img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 8px;
+    margin: 0;
+}
+
+.staipa-cpt-body {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.staipa-child-pages-tree .staipa-cpt-title {
+    margin: 0 0 0.35rem;
+    line-height: 1.25;
 }
 
 .staipa-child-pages-tree .staipa-cpt-level-0 {
-    line-height: 1.38;
-    margin-top: 0;
-    font-size: 24px;
-    margin-bottom: 10px;
+    font-size: clamp(1.2rem, 1rem + 0.8vw, 1.5rem);
 }
 
 .staipa-child-pages-tree .staipa-cpt-level-1 {
-    line-height: 1.43;
-    margin-top: 0;
-    font-size: 20px;
-    margin-bottom: 10px;
+    font-size: clamp(1.05rem, 0.95rem + 0.5vw, 1.25rem);
 }
 
-.staipa-child-pages-tree .staipa-cpt-level-0 a,
-.staipa-child-pages-tree .staipa-cpt-level-1 a,
+.staipa-child-pages-tree .staipa-cpt-title a,
 .staipa-view-link,
 .staipa-parent-link a {
+    /* nessun colore qui: vale quello dei link del tema */
     text-decoration: none;
 }
 
-/* Colore dei link e del passaggio del mouse: quelli del tema (o link_color nello shortcode). */
-
-.staipa-child-pages-tree img.alignleft {
-    float: left;
-    margin-right: 10px;
-    max-width: 100px;
-    height: auto;
+.staipa-child-pages-tree .staipa-cpt-title a:hover,
+.staipa-child-pages-tree .staipa-cpt-title a:focus-visible,
+.staipa-view-link:hover,
+.staipa-view-link:focus-visible,
+.staipa-parent-link a:hover,
+.staipa-parent-link a:focus-visible {
+    text-decoration: underline;
+    text-underline-offset: 3px;
 }
 
-.staipa-excerpt {
-    margin-top: 10px;
+.staipa-cpt-sottotitolo {
+    margin: 0 0 0.5rem;
+    font-style: italic;
+    opacity: 0.8;
+}
+
+.staipa-excerpt p {
+    margin: 0 0 0.6rem;
 }
 
 .staipa-view-link {
-    text-decoration: none;
-    clear: both;
-    display: block;
-    margin-top: 10px;
-}
-
-.staipa-separator {
-    border-top: 1px solid rgba(128, 128, 128, 0.3);
-    border-top-color: color-mix(in srgb, currentColor 25%, transparent);
-    margin-top: 10px;
-    margin-bottom: 10px;
+    display: inline-block;
+    margin-top: 0.25rem;
+    font-weight: 600;
 }
 
 .staipa-parent-link {
-    font-size: 18px;
-    margin-bottom: 20px;
+    margin-bottom: 1.5rem;
 }
 
-.staipa-parent-link a {
-    text-decoration: none;
+@media (max-width: 600px) {
+    .staipa-page-item.staipa-has-thumb {
+        grid-template-columns: 1fr;
+    }
+    .staipa-cpt-thumb img,
+    .staipa-cpt-img {
+        aspect-ratio: 16 / 9;
+    }
 }

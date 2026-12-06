@@ -4,7 +4,7 @@ Plugin WordPress che riunisce blocchi e shortcode per i contenuti. Ogni funzione
 
 | Modulo | Shortcode | Cosa fa |
 |---|---|---|
-| Albero delle pagine figlie | `[child_pages_tree]` | Sottopagine ad albero con immagine e inizio del testo |
+| Albero delle pagine figlie | `[child_pages_tree]` | Sottopagine ad albero a schede: immagine, titolo, riassunto e inizio del testo diviso in paragrafi, con i colori del tema |
 | Elenco delle categorie | `[staipa_categories]` | Categorie e sottocategorie con il numero di articoli |
 | Articoli di una categoria | `[staipa_category categories="12,34" days="7"]` | Articoli recenti di una o più categorie |
 | Siti amici | `[staipa_friend_sites]` | Siti amici (Link di WordPress) divisi per categoria |
