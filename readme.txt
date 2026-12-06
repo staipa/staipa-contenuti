@@ -4,7 +4,7 @@ Tags: shortcode, pagine figlie, categorie, rss, video
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.10.1
+Stable tag: 1.10.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -41,11 +41,14 @@ In wp-config.php: `define( 'STAIPA_SPEGNI', 'contenuti' );` spegne tutto, `defin
 
 == Changelog ==
 
+= 1.10.2 =
+* Albero delle pagine figlie: descrizioni più lunghe se non indichi word_limit (circa 100 parole, 80 se la pagina ha un riassunto).
+
 = 1.10.1 =
 * Albero delle pagine figlie: corretto un </div> di troppo che faceva uscire le schede dal contenitore; gli a capo dentro un paragrafo diventano spazi.
 
 = 1.10 =
-* Albero delle pagine figlie: nuova grafica a schede (immagine a sinistra, sotto il titolo su telefono), riassunto della pagina sotto il titolo e inizio del testo diviso in paragrafi come nella pagina, al posto di un unico blocco di 500 parole. Senza word_limit mostra circa 50 parole; titoli e link prendono sempre il colore dei link del tema.
+* Albero delle pagine figlie: nuova grafica a schede (immagine a sinistra, sotto il titolo su telefono), riassunto della pagina sotto il titolo e inizio del testo diviso in paragrafi come nella pagina, al posto di un unico blocco di 500 parole. Senza word_limit mostra circa 50 parole (100 dalla 1.10.2); titoli e link prendono sempre il colore dei link del tema.
 
 = 1.9.2 =
 * Lettore di feed RSS: con ricorda="true" gli articoli restano salvati anche senza filtro (per il feed di una pagina autore che mostra solo gli ultimi).

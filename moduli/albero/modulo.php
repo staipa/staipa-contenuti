@@ -106,7 +106,7 @@ function staipa_generate_child_pages_list($pages, $parent_id, $level, $word_limi
  * Inizio del testo della pagina, diviso in paragrafi come nell'originale.
  * Prende i paragrafi e gli elenchi (anche dentro gruppi, colonne e media-testo),
  * salta titoli, immagini e shortcode. Restituisce un array di paragrafi.
- * word_limit 0: circa 50 parole, ma solo se la pagina non ha un riassunto
+ * word_limit 0: circa 100 parole (80 se c'è il riassunto), ma solo se la pagina non ha un riassunto
  * (con il riassunto compare quello, più il primo paragrafo).
  */
 function staipa_get_truncated_content($post_id, $word_limit) {
@@ -114,7 +114,7 @@ function staipa_get_truncated_content($post_id, $word_limit) {
     if (!$post) {
         return array();
     }
-    $limite = (int) $word_limit > 0 ? (int) $word_limit : (has_excerpt($post_id) ? 35 : 50);
+    $limite = (int) $word_limit > 0 ? (int) $word_limit : (has_excerpt($post_id) ? 80 : 100);
 
     $paragrafi = array();
     if (function_exists('parse_blocks') && has_blocks($post->post_content)) {
@@ -191,7 +191,7 @@ function staipa_child_pages_tree_guide_row() {
             <summary style="cursor:pointer"><strong>Guida rapida</strong></summary>
             <p><code>[child_pages_tree]</code> mostra l'albero delle sottopagine della pagina in cui lo metti, con immagine, testo e link "Vai a vedere", più il link alla pagina superiore.</p>
             <p><code>[child_pages_tree parent_id="42"]</code> mostra le sottopagine di un'altra pagina (ID 42).</p>
-            <p><code>word_limit="100"</code> quante parole di testo mostrare per ogni pagina (se non lo indichi: il riassunto della pagina, se c'è, e circa 50 parole del testo, divise in paragrafi come nella pagina); <code>link_color="rgb(0, 0, 0)"</code> colore dei link (se non lo indichi, quello del tema).</p>
+            <p><code>word_limit="100"</code> quante parole di testo mostrare per ogni pagina (se non lo indichi: il riassunto della pagina, se c'è, e circa 80-100 parole del testo, divise in paragrafi come nella pagina); <code>link_color="rgb(0, 0, 0)"</code> colore dei link (se non lo indichi, quello del tema).</p>
         </details>
     </td></tr>
     <?php
