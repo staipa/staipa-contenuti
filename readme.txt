@@ -4,7 +4,7 @@ Tags: shortcode, pagine figlie, categorie, rss, video
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.10.2
+Stable tag: 1.11.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -27,6 +27,7 @@ Ogni funzione è un modulo che si accende e si spegne in Staipa → Contenuti, d
 * **Parametri dei feed**: `/feed/?rand` (ordine casuale) e `/feed/?count=5` (numero di articoli, fino a 500)
 * **Feed in testo semplice**: feed senza HTML, oppure in HTML con `/feed/?html`
 * **Hashtag per FS Poster**: `{hashtags}`, `{hashtags_categories}` e `{hashtags_tags}` con le iniziali maiuscole (#PensieroCritico), senza spazi né doppioni
+* **Carosello su TikTok per FS Poster**: le nuove condivisioni TikTok usano "Tutti i media allegati" (le immagini allegate all'articolo escono come carosello di foto) invece della sola immagine in evidenza, che FS Poster non lascia cambiare
 * **Ritocchi a Feedzy**: riassunto completo, un elemento a caso con `order=rand` in fondo all'indirizzo, descrizione senza HTML
 
 = Interruttore di emergenza =
@@ -40,6 +41,9 @@ In wp-config.php: `define( 'STAIPA_SPEGNI', 'contenuti' );` spegne tutto, `defin
 3. Se avevi i vecchi plugin separati, disattivali e cancellali: i moduli ne usano lo stesso codice, gli stessi shortcode e le stesse impostazioni. Finché un vecchio plugin è attivo, il modulo corrispondente resta fermo.
 
 == Changelog ==
+
+= 1.11.0 =
+* Nuovo modulo Carosello su TikTok per FS Poster: le condivisioni TikTok create da FS Poster usano tutte le immagini allegate all'articolo invece della sola immagine in evidenza.
 
 = 1.10.2 =
 * Albero delle pagine figlie: descrizioni più lunghe se non indichi word_limit (circa 100 parole, 80 se la pagina ha un riassunto).
