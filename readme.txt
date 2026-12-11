@@ -4,7 +4,7 @@ Tags: shortcode, pagine figlie, categorie, rss, video
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.11.0
+Stable tag: 1.12.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -41,6 +41,9 @@ In wp-config.php: `define( 'STAIPA_SPEGNI', 'contenuti' );` spegne tutto, `defin
 3. Se avevi i vecchi plugin separati, disattivali e cancellali: i moduli ne usano lo stesso codice, gli stessi shortcode e le stesse impostazioni. Finché un vecchio plugin è attivo, il modulo corrispondente resta fermo.
 
 == Changelog ==
+
+= 1.12.0 =
+* Lettore di feed RSS: nuova opzione stile="schede" (ogni articolo in una scheda, con titoli più piccoli dei titoli della pagina) e togli_inizio="…" (toglie una frase, es. la firma, se il testo dell'articolo comincia così).
 
 = 1.11.0 =
 * Nuovo modulo Carosello su TikTok per FS Poster: le condivisioni TikTok create da FS Poster usano tutte le immagini allegate all'articolo invece della sola immagine in evidenza.

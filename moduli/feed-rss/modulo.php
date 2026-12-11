@@ -198,7 +198,9 @@ function display_rss_feed($atts) {
             'order' => 'desc',
             'link_label' => "Vai all'articolo originale",
             'filtra' => '',
-            'ricorda' => 'false'
+            'ricorda' => 'false',
+            'stile' => '',
+            'togli_inizio' => ''
         ),
         $atts,
         'staipa_rss_feed'
@@ -263,8 +265,14 @@ function display_rss_feed($atts) {
         'order' => $order,
             'link_label' => (string) $atts['link_label'],
         'filtra' => (string) $atts['filtra'],
-        'ricorda' => (string) $atts['ricorda']
+        'ricorda' => (string) $atts['ricorda'],
+        'stile' => (string) $atts['stile'],
+        'togli_inizio' => (string) $atts['togli_inizio']
     )));
+    // stile="schede": ogni articolo in una scheda, con titoli più piccoli dei titoli della pagina.
+    $is_schede = strtolower(trim((string) $atts['stile'])) === 'schede';
+    // togli_inizio="…": frase da togliere se il testo dell'articolo comincia così (es. la firma che alcuni feed mettono nel testo).
+    $togli_inizio = trim((string) $atts['togli_inizio']);
     $filtra = trim((string) $atts['filtra']);
     // Con un filtro gli articoli trovati si ricordano sempre; senza, solo se richiesto (ricorda="true").
     $ricorda = $filtra !== '' || filter_var($atts['ricorda'], FILTER_VALIDATE_BOOLEAN);
@@ -346,6 +354,10 @@ function display_rss_feed($atts) {
         $wrapper_classes[] = 'rss-scrollable';
     }
 
+    if ($is_schede && !$is_widget) {
+        $wrapper_classes[] = 'rss-feed-schede';
+    }
+
     $output = '<div class="' . esc_attr(implode(' ', $wrapper_classes)) . '"';
 
     if ($is_widget && $is_scrollable) {
@@ -399,6 +411,11 @@ function display_rss_feed($atts) {
 
         $raw_content = $item['content'];
         $clean_content = staipa_clean_feed_content($raw_content);
+
+        if ($togli_inizio !== '') {
+            // Toglie la frase solo se è all'inizio del testo (dopo eventuali tag di apertura).
+            $clean_content = preg_replace('/^((?:\s*<[^>]+>)*)\s*' . preg_quote($togli_inizio, '/') . '[\s,:.\-–—]*/iu', '$1', $clean_content, 1);
+        }
 
         if ($format === 'html' && !$is_widget) {
             $output .= '<div class="rss-content">' . wp_kses_post($clean_content) . '</div>';
@@ -501,6 +518,41 @@ img.wp-post-image {
             display: block !important;
             margin: 0 auto 15px auto !important;
             border-radius: 20px !important;
+        }
+
+        /* stile="schede" */
+        .rss-feed-schede {
+            display: grid;
+            gap: 16px;
+        }
+
+        .rss-feed-schede .rss-item {
+            margin: 0;
+            padding: 18px 22px;
+            border: 1px solid rgba(127,127,127,0.25);
+            border-radius: 14px;
+            background: rgba(127,127,127,0.04);
+        }
+
+        .rss-feed-schede .rss-item .rss-title {
+            font-size: 1.3rem !important;
+            line-height: 1.3 !important;
+            margin: 0 0 4px !important;
+        }
+
+        .rss-feed-schede .rss-meta {
+            font-size: 0.875rem;
+            opacity: 0.7;
+            margin: 0 0 8px;
+        }
+
+        .rss-feed-schede .rss-content {
+            font-size: 1rem;
+        }
+
+        .rss-feed-schede .rss-read-more {
+            margin-top: 10px;
+            font-size: 0.95rem;
         }
 
         .rss-feed-widget {
@@ -618,6 +670,7 @@ function staipa_rss_feed_guide_row() {
             <p><strong>Aspetto:</strong> <code>format="html"</code> testo completo, <code>format="plain"</code> testo semplice tagliato a <code>words_limit="50"</code> parole; <code>show_image="false"</code> senza immagini; <code>show_author="false"</code> e <code>show_date="false"</code> nascondono autore e data; <code>order="asc"</code> dal più vecchio.</p>
             <p><strong>Riquadro compatto:</strong> <code>widget="true"</code> mostra schede piccole; con <code>scroll="true" max_height="400"</code> diventano una colonna scorrevole.</p>
             <p><strong>Solo alcuni articoli:</strong> <code>filtra="Stefano Giolo"</code> mostra solo gli articoli che contengono quella frase nel titolo o nel testo. Gli articoli trovati restano salvati sul sito, così compaiono anche quando non sono più tra gli ultimi del feed (utile per raccogliere i propri pezzi in una pubblicazione con più autori). Senza filtro, <code>ricorda="true"</code> fa lo stesso con tutti gli articoli del feed (es. il feed della propria pagina autore).</p>
+            <p><strong>Schede:</strong> <code>stile="schede"</code> mette ogni articolo in una scheda con un bordo leggero e titoli più piccoli, così si distinguono dai titoli della pagina. <code>togli_inizio="di Mario Rossi"</code> toglie quella frase se il testo dell'articolo comincia così (alcuni feed mettono la firma dentro il testo).</p>
             <p><strong>Cache:</strong> <code>cache_duration="43200"</code> secondi (12 ore). Se le pagine del sito sono già in cache, valori bassi non servono: il contenuto resta quello salvato nella pagina. Se il feed non risponde viene mostrata l'ultima copia buona e si riprova dopo 30 minuti.</p>
         </details>
     </td></tr>
