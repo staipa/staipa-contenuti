@@ -201,7 +201,9 @@ function display_rss_feed($atts) {
             'ricorda' => 'false',
             'stile' => '',
             'togli_inizio' => '',
-            'togli_titolo' => 'false'
+            'togli_titolo' => 'false',
+            'titolo' => '',
+            'se_vuoto' => 'Nessun elemento trovato nel feed RSS.'
         ),
         $atts,
         'staipa_rss_feed'
@@ -269,8 +271,13 @@ function display_rss_feed($atts) {
         'ricorda' => (string) $atts['ricorda'],
         'stile' => (string) $atts['stile'],
         'togli_inizio' => (string) $atts['togli_inizio'],
-        'togli_titolo' => (string) $atts['togli_titolo']
+        'togli_titolo' => (string) $atts['togli_titolo'],
+        'titolo' => (string) $atts['titolo'],
+        'se_vuoto' => (string) $atts['se_vuoto']
     )));
+    // titolo="…": titolo della sezione, mostrato solo se ci sono articoli. se_vuoto="": senza articoli non mostra niente.
+    $titolo_sezione = trim((string) $atts['titolo']);
+    $se_vuoto = (string) $atts['se_vuoto'];
     // togli_titolo="true": se il testo dell'articolo comincia con il suo stesso titolo, il titolo ripetuto si toglie.
     $togli_titolo = filter_var($atts['togli_titolo'], FILTER_VALIDATE_BOOLEAN);
     // stile="schede": ogni articolo in una scheda, con titoli più piccoli dei titoli della pagina.
@@ -300,7 +307,7 @@ function display_rss_feed($atts) {
         // Feed irraggiungibile: mostriamo l'ultima copia buona e riproviamo tra 30 minuti,
         // invece di ritentare (e aspettare) a ogni pagina generata.
         $last_good = (string) get_option('staipa_rss_last_' . md5($cache_key), '');
-        $error_out = $last_good !== '' ? $last_good : 'Errore nel recupero del feed RSS.';
+        $error_out = $last_good !== '' ? $last_good : ($se_vuoto === '' ? '' : 'Errore nel recupero del feed RSS.');
         if ($use_cache) {
             set_transient($cache_key, $error_out, 30 * MINUTE_IN_SECONDS);
         }
@@ -339,7 +346,7 @@ function display_rss_feed($atts) {
     }
 
     if (empty($records)) {
-        return '<div class="rss-feed">Nessun elemento trovato nel feed RSS.</div>';
+        return $se_vuoto === '' ? '' : '<div class="rss-feed">' . esc_html($se_vuoto) . '</div>';
     }
 
     if ($order === 'asc') {
@@ -362,7 +369,11 @@ function display_rss_feed($atts) {
         $wrapper_classes[] = 'rss-feed-schede';
     }
 
-    $output = '<div class="' . esc_attr(implode(' ', $wrapper_classes)) . '"';
+    $output = '';
+    if ($titolo_sezione !== '') {
+        $output .= '<h2 class="wp-block-heading rss-feed-titolo">' . esc_html($titolo_sezione) . '</h2>';
+    }
+    $output .= '<div class="' . esc_attr(implode(' ', $wrapper_classes)) . '"';
 
     if ($is_widget && $is_scrollable) {
         $output .= ' style="max-height:' . esc_attr($max_height) . 'px;"';
@@ -541,6 +552,10 @@ img.wp-post-image {
             border-radius: 20px !important;
         }
 
+        .rss-feed-titolo {
+            margin: 30px 0 20px;
+        }
+
         /* stile="schede" */
         .rss-feed-schede {
             display: grid;
@@ -692,6 +707,7 @@ function staipa_rss_feed_guide_row() {
             <p><strong>Riquadro compatto:</strong> <code>widget="true"</code> mostra schede piccole; con <code>scroll="true" max_height="400"</code> diventano una colonna scorrevole.</p>
             <p><strong>Solo alcuni articoli:</strong> <code>filtra="Stefano Giolo"</code> mostra solo gli articoli che contengono quella frase nel titolo o nel testo. Gli articoli trovati restano salvati sul sito, così compaiono anche quando non sono più tra gli ultimi del feed (utile per raccogliere i propri pezzi in una pubblicazione con più autori). Senza filtro, <code>ricorda="true"</code> fa lo stesso con tutti gli articoli del feed (es. il feed della propria pagina autore).</p>
             <p><strong>Schede:</strong> <code>stile="schede"</code> mette ogni articolo in una scheda con un bordo leggero e titoli più piccoli, così si distinguono dai titoli della pagina. <code>togli_inizio="di Mario Rossi"</code> toglie quella frase se il testo dell'articolo comincia così (alcuni feed mettono la firma dentro il testo). <code>togli_titolo="true"</code> toglie il titolo quando il testo dell'articolo lo ripete all'inizio (es. poesie con il titolo dentro il testo).</p>
+            <p><strong>Sezione che compare solo se piena:</strong> <code>titolo="Esercizi"</code> mostra un titolo sopra gli articoli, solo se ce ne sono; <code>se_vuoto=""</code> non mostra niente quando il feed è vuoto (di serie compare "Nessun elemento trovato nel feed RSS.").</p>
             <p><strong>Cache:</strong> <code>cache_duration="43200"</code> secondi (12 ore). Se le pagine del sito sono già in cache, valori bassi non servono: il contenuto resta quello salvato nella pagina. Se il feed non risponde viene mostrata l'ultima copia buona e si riprova dopo 30 minuti.</p>
         </details>
     </td></tr>
