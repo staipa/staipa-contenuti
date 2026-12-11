@@ -8,7 +8,7 @@ Plugin WordPress che riunisce blocchi e shortcode per i contenuti. Ogni funzione
 | Elenco delle categorie | `[staipa_categories]` | Categorie e sottocategorie con il numero di articoli |
 | Articoli di una categoria | `[staipa_category categories="12,34" days="7"]` | Articoli recenti di una o più categorie |
 | Siti amici | `[staipa_friend_sites]` | Siti amici (Link di WordPress) divisi per categoria |
-| Lettore di feed RSS | `[staipa_rss_feed url="…"]` | Contenuto di un feed RSS con cache e varie opzioni di formato; con `filtra="…"` solo gli articoli che contengono una frase, ricordati anche quando escono dal feed; `stile="schede"` mette ogni articolo in una scheda, `togli_inizio="…"` toglie una frase iniziale (es. la firma) |
+| Lettore di feed RSS | `[staipa_rss_feed url="…"]` | Contenuto di un feed RSS con cache e varie opzioni di formato; con `filtra="…"` solo gli articoli che contengono una frase, ricordati anche quando escono dal feed; `stile="schede"` mette ogni articolo in una scheda, `togli_inizio="…"` toglie una frase iniziale (es. la firma), `togli_titolo="true"` il titolo ripetuto nel testo |
 | Schede video | `[staipa_video_cards source="playlist" id="…"]` | Griglia di video con miniatura salvata sul sito |
 | Contenuto a tempo | `[staipa_timed_reveal at="2026-12-01 10:00"]…[/staipa_timed_reveal]` | Nasconde un testo fino a una data, con conto alla rovescia |
 | Leggi anche | `[staipa_leggi_anche numero="4" titolo="Leggi anche" colore="#0b5d8f"]` | Nella barra laterale degli articoli, ultimi articoli della stessa categoria principale |

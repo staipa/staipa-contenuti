@@ -200,7 +200,8 @@ function display_rss_feed($atts) {
             'filtra' => '',
             'ricorda' => 'false',
             'stile' => '',
-            'togli_inizio' => ''
+            'togli_inizio' => '',
+            'togli_titolo' => 'false'
         ),
         $atts,
         'staipa_rss_feed'
@@ -267,8 +268,11 @@ function display_rss_feed($atts) {
         'filtra' => (string) $atts['filtra'],
         'ricorda' => (string) $atts['ricorda'],
         'stile' => (string) $atts['stile'],
-        'togli_inizio' => (string) $atts['togli_inizio']
+        'togli_inizio' => (string) $atts['togli_inizio'],
+        'togli_titolo' => (string) $atts['togli_titolo']
     )));
+    // togli_titolo="true": se il testo dell'articolo comincia con il suo stesso titolo, il titolo ripetuto si toglie.
+    $togli_titolo = filter_var($atts['togli_titolo'], FILTER_VALIDATE_BOOLEAN);
     // stile="schede": ogni articolo in una scheda, con titoli più piccoli dei titoli della pagina.
     $is_schede = strtolower(trim((string) $atts['stile'])) === 'schede';
     // togli_inizio="…": frase da togliere se il testo dell'articolo comincia così (es. la firma che alcuni feed mettono nel testo).
@@ -415,6 +419,23 @@ function display_rss_feed($atts) {
         if ($togli_inizio !== '') {
             // Toglie la frase solo se è all'inizio del testo (dopo eventuali tag di apertura).
             $clean_content = preg_replace('/^((?:\s*<[^>]+>)*)\s*' . preg_quote($togli_inizio, '/') . '[\s,:.\-–—]*/iu', '$1', $clean_content, 1);
+        }
+
+        if ($togli_titolo && $title !== '') {
+            // Il titolo può arrivare scritto in modi diversi (entità HTML, apostrofi tipografici): si provano tutte le forme.
+            $forme = array_unique(array_filter(array(
+                $title,
+                html_entity_decode($title, ENT_QUOTES | ENT_HTML5, 'UTF-8'),
+                esc_html($title),
+                wptexturize($title),
+            )));
+            foreach ($forme as $forma) {
+                $nuovo = preg_replace('/^((?:\s*<[^>]+>)*)\s*' . preg_quote($forma, '/') . '\s*/iu', '$1', $clean_content, 1, $fatti);
+                if ($fatti) {
+                    $clean_content = $nuovo;
+                    break;
+                }
+            }
         }
 
         if ($format === 'html' && !$is_widget) {
@@ -670,7 +691,7 @@ function staipa_rss_feed_guide_row() {
             <p><strong>Aspetto:</strong> <code>format="html"</code> testo completo, <code>format="plain"</code> testo semplice tagliato a <code>words_limit="50"</code> parole; <code>show_image="false"</code> senza immagini; <code>show_author="false"</code> e <code>show_date="false"</code> nascondono autore e data; <code>order="asc"</code> dal più vecchio.</p>
             <p><strong>Riquadro compatto:</strong> <code>widget="true"</code> mostra schede piccole; con <code>scroll="true" max_height="400"</code> diventano una colonna scorrevole.</p>
             <p><strong>Solo alcuni articoli:</strong> <code>filtra="Stefano Giolo"</code> mostra solo gli articoli che contengono quella frase nel titolo o nel testo. Gli articoli trovati restano salvati sul sito, così compaiono anche quando non sono più tra gli ultimi del feed (utile per raccogliere i propri pezzi in una pubblicazione con più autori). Senza filtro, <code>ricorda="true"</code> fa lo stesso con tutti gli articoli del feed (es. il feed della propria pagina autore).</p>
-            <p><strong>Schede:</strong> <code>stile="schede"</code> mette ogni articolo in una scheda con un bordo leggero e titoli più piccoli, così si distinguono dai titoli della pagina. <code>togli_inizio="di Mario Rossi"</code> toglie quella frase se il testo dell'articolo comincia così (alcuni feed mettono la firma dentro il testo).</p>
+            <p><strong>Schede:</strong> <code>stile="schede"</code> mette ogni articolo in una scheda con un bordo leggero e titoli più piccoli, così si distinguono dai titoli della pagina. <code>togli_inizio="di Mario Rossi"</code> toglie quella frase se il testo dell'articolo comincia così (alcuni feed mettono la firma dentro il testo). <code>togli_titolo="true"</code> toglie il titolo quando il testo dell'articolo lo ripete all'inizio (es. poesie con il titolo dentro il testo).</p>
             <p><strong>Cache:</strong> <code>cache_duration="43200"</code> secondi (12 ore). Se le pagine del sito sono già in cache, valori bassi non servono: il contenuto resta quello salvato nella pagina. Se il feed non risponde viene mostrata l'ultima copia buona e si riprova dopo 30 minuti.</p>
         </details>
     </td></tr>

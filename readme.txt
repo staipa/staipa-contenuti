@@ -4,7 +4,7 @@ Tags: shortcode, pagine figlie, categorie, rss, video
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.12.0
+Stable tag: 1.13.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -41,6 +41,9 @@ In wp-config.php: `define( 'STAIPA_SPEGNI', 'contenuti' );` spegne tutto, `defin
 3. Se avevi i vecchi plugin separati, disattivali e cancellali: i moduli ne usano lo stesso codice, gli stessi shortcode e le stesse impostazioni. Finché un vecchio plugin è attivo, il modulo corrispondente resta fermo.
 
 == Changelog ==
+
+= 1.13.0 =
+* Lettore di feed RSS: nuova opzione togli_titolo="true", che toglie il titolo quando il testo dell'articolo lo ripete all'inizio.
 
 = 1.12.0 =
 * Lettore di feed RSS: nuova opzione stile="schede" (ogni articolo in una scheda, con titoli più piccoli dei titoli della pagina) e togli_inizio="…" (toglie una frase, es. la firma, se il testo dell'articolo comincia così).
