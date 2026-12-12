@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name: Staipa Contenuti
- * Description: Blocchi e shortcode per i contenuti, ognuno con il suo interruttore: albero delle pagine figlie, elenco e blocco delle categorie, siti amici, lettore di feed RSS, schede video, contenuto a tempo, leggi anche, compatibilità con i contenuti di Jetpack, anno e dominio, parametri dei feed, feed in testo semplice, ritocchi a Feedzy, hashtag e carosello su TikTok per FS Poster. Impostazioni e guida in Staipa → Contenuti.
- * Version: 1.14.0
+ * Description: Blocchi e shortcode per i contenuti, ognuno con il suo interruttore: albero delle pagine figlie, elenco e blocco delle categorie, siti amici, lettore di feed RSS, schede video, contenuto a tempo, leggi anche, compatibilità con i contenuti di Jetpack, anno e dominio, parametri dei feed, feed in testo semplice, ritocchi a Feedzy, hashtag e carosello su TikTok per FS Poster, icona Substack nelle icone social. Impostazioni e guida in Staipa → Contenuti.
+ * Version: 1.15.0
  * Author: Stefano Giolo
  * Author URI: https://www.stefanogiolo.it
  * License: GPLv2 or later
@@ -120,6 +120,12 @@ final class Staipa_Contenuti {
 				'nome'        => 'Hashtag per FS Poster',
 				'descrizione' => 'Per il plugin FS Poster: hashtag da categorie e tag con le iniziali maiuscole (#PensieroCritico), senza spazi né doppioni.',
 				'shortcode'   => '{hashtags}',
+				'vecchio'     => '',
+			),
+			'icona-substack'    => array(
+				'nome'        => 'Icona Substack',
+				'descrizione' => 'Aggiunge Substack alle icone del blocco Icone social: nell\'editor compare come le altre, sul sito mostra il logo di Substack invece dell\'icona generica. Richiede WordPress 6.9 o successivo.',
+				'shortcode'   => 'Icone social',
 				'vecchio'     => '',
 			),
 			'tiktok-fs-poster'  => array(

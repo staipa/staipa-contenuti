@@ -4,7 +4,7 @@ Tags: shortcode, pagine figlie, categorie, rss, video
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.14.0
+Stable tag: 1.15.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -28,6 +28,7 @@ Ogni funzione è un modulo che si accende e si spegne in Staipa → Contenuti, d
 * **Feed in testo semplice**: feed senza HTML, oppure in HTML con `/feed/?html`
 * **Hashtag per FS Poster**: `{hashtags}`, `{hashtags_categories}` e `{hashtags_tags}` con le iniziali maiuscole (#PensieroCritico), senza spazi né doppioni
 * **Carosello su TikTok per FS Poster**: le nuove condivisioni TikTok usano "Tutti i media allegati" (le immagini allegate all'articolo escono come carosello di foto) invece della sola immagine in evidenza, che FS Poster non lascia cambiare
+* **Icona Substack**: Substack tra le icone del blocco Icone social, con il suo logo
 * **Ritocchi a Feedzy**: riassunto completo, un elemento a caso con `order=rand` in fondo all'indirizzo, descrizione senza HTML
 
 = Interruttore di emergenza =
@@ -41,6 +42,9 @@ In wp-config.php: `define( 'STAIPA_SPEGNI', 'contenuti' );` spegne tutto, `defin
 3. Se avevi i vecchi plugin separati, disattivali e cancellali: i moduli ne usano lo stesso codice, gli stessi shortcode e le stesse impostazioni. Finché un vecchio plugin è attivo, il modulo corrispondente resta fermo.
 
 == Changelog ==
+
+= 1.15.0 =
+* Nuovo modulo Icona Substack: Substack tra le icone del blocco Icone social, con il suo logo (WordPress 6.9 o successivo).
 
 = 1.14.0 =
 * Lettore di feed RSS: nuove opzioni titolo="…" (titolo della sezione, mostrato solo se ci sono articoli) e se_vuoto="" (niente messaggio quando il feed è vuoto).
