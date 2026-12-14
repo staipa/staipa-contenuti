@@ -121,35 +121,36 @@ final class Staipa_Tiktok_Fs_Poster {
 	 */
 	public static function tabelle( &$motivo = '' ) {
 		global $wpdb;
+		$col = function ( $t ) use ( $wpdb ) {
+			return (array) $wpdb->get_col( "SHOW COLUMNS FROM `{$t}`", 0 ); // phpcs:ignore WordPress.DB.PreparedSQL
+		};
 		$tutte  = (array) $wpdb->get_col( 'SHOW TABLES' );
-		$sched  = null;
-		$canali = null;
-		$visti  = array();
-		foreach ( $tutte as $t ) {
-			if ( 0 !== strpos( $t, $wpdb->prefix ) || false === stripos( substr( $t, strlen( $wpdb->prefix ) ), 'fs' ) ) {
+		$sched  = $wpdb->prefix . 'fsp_schedules';
+		$canali = $wpdb->prefix . 'fsp_channels';
+		$sess   = $wpdb->prefix . 'fsp_channel_sessions';
+		$serve  = array(
+			$sched  => array( 'id', 'wp_post_id', 'channel_id', 'status', 'customization_data' ),
+			$canali => array( 'id', 'channel_session_id' ),
+			$sess   => array( 'id', 'social_network' ),
+		);
+		$mancano = array();
+		foreach ( $serve as $t => $colonne ) {
+			if ( ! in_array( $t, $tutte, true ) ) {
+				$mancano[] = 'manca la tabella ' . $t;
 				continue;
 			}
-			$col       = (array) $wpdb->get_col( "SHOW COLUMNS FROM `{$t}`", 0 ); // phpcs:ignore WordPress.DB.PreparedSQL
-			$visti[ $t ] = $col;
-			if ( ! $sched && in_array( 'customization_data', $col, true ) && in_array( 'status', $col, true ) && in_array( 'channel_id', $col, true ) && in_array( 'send_time', $col, true ) ) {
-				$post = in_array( 'wp_post_id', $col, true ) ? 'wp_post_id' : ( in_array( 'post_id', $col, true ) ? 'post_id' : '' );
-				if ( '' !== $post ) {
-					$sched = array( $t, $post );
-				}
-			}
-			if ( ! $canali && in_array( 'social_network', $col, true ) && in_array( 'id', $col, true ) && preg_match( '/channels$/', $t ) ) {
-				$canali = $t;
+			$c    = $col( $t );
+			$diff = array_diff( $colonne, $c );
+			if ( $diff ) {
+				$mancano[] = $t . ' non ha ' . implode( ', ', $diff ) . ' (colonne: ' . implode( ', ', $c ) . ')';
 			}
 		}
-		if ( ! $sched || ! $canali ) {
-			$elenco = array();
-			foreach ( $visti as $t => $col ) {
-				$elenco[] = $t . ' (' . implode( ', ', array_slice( $col, 0, 14 ) ) . ')';
-			}
-			$motivo = 'Tabelle di FS Poster non trovate o con colonne diverse da quelle attese. Tabelle viste: ' . ( $elenco ? implode( '; ', $elenco ) : 'nessuna con "fs" nel nome' ) . '.';
+		if ( $mancano ) {
+			$motivo = 'Tabelle di FS Poster diverse da quelle attese: ' . implode( '; ', $mancano ) . '.';
 			return null;
 		}
-		return array( 'schedules' => $sched[0], 'post' => $sched[1], 'channels' => $canali );
+		$blog = in_array( 'blog_id', $col( $sched ), true );
+		return array( 'schedules' => $sched, 'channels' => $canali, 'sessions' => $sess, 'blog' => $blog );
 	}
 
 	/** Immagini allegate all'articolo, senza l'immagine in evidenza, nell'ordine dei media. */
@@ -187,7 +188,7 @@ final class Staipa_Tiktok_Fs_Poster {
 			return $esito;
 		}
 		$in     = implode( ',', array_fill( 0, count( $imp['reti'] ), '%s' ) );
-		$canali = (array) $wpdb->get_results( $wpdb->prepare( "SELECT id, social_network FROM `{$tab['channels']}` WHERE social_network IN ($in)", $imp['reti'] ) ); // phpcs:ignore WordPress.DB.PreparedSQL
+		$canali = (array) $wpdb->get_results( $wpdb->prepare( "SELECT c.id, s.social_network FROM `{$tab['channels']}` c JOIN `{$tab['sessions']}` s ON s.id = c.channel_session_id WHERE s.social_network IN ($in)", $imp['reti'] ) ); // phpcs:ignore WordPress.DB.PreparedSQL
 		if ( ! $canali ) {
 			return $esito;
 		}
@@ -196,7 +197,8 @@ final class Staipa_Tiktok_Fs_Poster {
 			$rete[ (int) $c->id ] = $c->social_network;
 		}
 		$ids  = implode( ',', array_map( 'intval', array_keys( $rete ) ) );
-		$righe = (array) $wpdb->get_results( "SELECT id, channel_id, `{$tab['post']}` AS wp_post_id, customization_data FROM `{$tab['schedules']}` WHERE status = 'not_sent' AND channel_id IN ($ids)" ); // phpcs:ignore WordPress.DB.PreparedSQL
+		$blog  = $tab['blog'] ? $wpdb->prepare( ' AND blog_id = %d', get_current_blog_id() ) : '';
+		$righe = (array) $wpdb->get_results( "SELECT id, channel_id, wp_post_id, customization_data FROM `{$tab['schedules']}` WHERE status = 'not_sent' AND channel_id IN ($ids)" . $blog ); // phpcs:ignore WordPress.DB.PreparedSQL
 
 		foreach ( $righe as $r ) {
 			$dati = json_decode( (string) $r->customization_data, true );
@@ -267,7 +269,7 @@ final class Staipa_Tiktok_Fs_Poster {
 
 			<h2>Stato</h2>
 			<ul style="list-style:disc;padding-left:20px;max-width:900px">
-				<li>Tabelle di FS Poster: <?php echo $tab ? 'trovate (<code>' . esc_html( $tab['schedules'] ) . '</code>, <code>' . esc_html( $tab['channels'] ) . '</code>)' : '<strong>' . esc_html( $motivo ) . ' Il modulo non cambia nulla.</strong>'; ?></li>
+				<li>Tabelle di FS Poster: <?php echo $tab ? 'trovate (<code>' . esc_html( $tab['schedules'] ) . '</code>, <code>' . esc_html( $tab['channels'] ) . '</code>, <code>' . esc_html( $tab['sessions'] ) . '</code>)' : '<strong>' . esc_html( $motivo ) . ' Il modulo non cambia nulla.</strong>'; ?></li>
 				<li>Condivisioni in attesa con "Tutti i media allegati" sulle reti scelte: <?php echo (int) $prova['trovate']; ?>, di cui da sistemare ora: <?php echo count( $prova['dettaglio'] ); ?>.</li>
 				<li>Ultimo controllo automatico: <?php echo is_array( $ultimo ) ? esc_html( wp_date( 'j/n/Y H:i', (int) $ultimo['quando'] ) ) . ', condivisioni cambiate: ' . (int) $ultimo['cambiate'] : 'non ancora eseguito'; ?>. Il controllo gira ogni 5 minuti e poco dopo ogni salvataggio di un articolo.</li>
 			</ul>
