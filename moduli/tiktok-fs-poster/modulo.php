@@ -121,12 +121,16 @@ final class Staipa_Tiktok_Fs_Poster {
 	 */
 	public static function tabelle( &$motivo = '' ) {
 		global $wpdb;
-		$like   = $wpdb->esc_like( $wpdb->prefix . 'fsp_' ) . '%';
-		$tutte  = (array) $wpdb->get_col( $wpdb->prepare( 'SHOW TABLES LIKE %s', $like ) );
+		$tutte  = (array) $wpdb->get_col( 'SHOW TABLES' );
 		$sched  = null;
 		$canali = null;
+		$visti  = array();
 		foreach ( $tutte as $t ) {
-			$col = (array) $wpdb->get_col( "SHOW COLUMNS FROM `{$t}`", 0 ); // phpcs:ignore WordPress.DB.PreparedSQL
+			if ( 0 !== strpos( $t, $wpdb->prefix ) || false === stripos( substr( $t, strlen( $wpdb->prefix ) ), 'fs' ) ) {
+				continue;
+			}
+			$col       = (array) $wpdb->get_col( "SHOW COLUMNS FROM `{$t}`", 0 ); // phpcs:ignore WordPress.DB.PreparedSQL
+			$visti[ $t ] = $col;
 			if ( ! $sched && in_array( 'customization_data', $col, true ) && in_array( 'status', $col, true ) && in_array( 'channel_id', $col, true ) && in_array( 'send_time', $col, true ) ) {
 				$post = in_array( 'wp_post_id', $col, true ) ? 'wp_post_id' : ( in_array( 'post_id', $col, true ) ? 'post_id' : '' );
 				if ( '' !== $post ) {
@@ -138,7 +142,11 @@ final class Staipa_Tiktok_Fs_Poster {
 			}
 		}
 		if ( ! $sched || ! $canali ) {
-			$motivo = 'Tabelle di FS Poster non trovate o con colonne diverse da quelle attese.';
+			$elenco = array();
+			foreach ( $visti as $t => $col ) {
+				$elenco[] = $t . ' (' . implode( ', ', array_slice( $col, 0, 14 ) ) . ')';
+			}
+			$motivo = 'Tabelle di FS Poster non trovate o con colonne diverse da quelle attese. Tabelle viste: ' . ( $elenco ? implode( '; ', $elenco ) : 'nessuna con "fs" nel nome' ) . '.';
 			return null;
 		}
 		return array( 'schedules' => $sched[0], 'post' => $sched[1], 'channels' => $canali );

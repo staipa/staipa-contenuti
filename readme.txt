@@ -4,7 +4,7 @@ Tags: shortcode, pagine figlie, categorie, rss, video
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.16.0
+Stable tag: 1.16.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -42,6 +42,9 @@ In wp-config.php: `define( 'STAIPA_SPEGNI', 'contenuti' );` spegne tutto, `defin
 3. Se avevi i vecchi plugin separati, disattivali e cancellali: i moduli ne usano lo stesso codice, gli stessi shortcode e le stesse impostazioni. Finché un vecchio plugin è attivo, il modulo corrispondente resta fermo.
 
 == Changelog ==
+
+= 1.16.1 =
+* Caroselli per FS Poster: ricerca più ampia delle tabelle di FS Poster; se non le riconosce, la pagina elenca le tabelle viste con le colonne.
 
 = 1.16.0 =
 * Il modulo Carosello su TikTok diventa Caroselli per FS Poster: le condivisioni in attesa delle reti scelte (di serie Instagram e TikTok) passano a "Personalizzato" con le sole immagini allegate, senza l'immagine in evidenza in testa. Controllo ogni 5 minuti e dopo ogni salvataggio; pagina con impostazioni e stato in Staipa → Caroselli FS Poster.
