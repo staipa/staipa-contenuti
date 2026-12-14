@@ -4,7 +4,7 @@ Tags: shortcode, pagine figlie, categorie, rss, video
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.15.0
+Stable tag: 1.16.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -27,7 +27,7 @@ Ogni funzione è un modulo che si accende e si spegne in Staipa → Contenuti, d
 * **Parametri dei feed**: `/feed/?rand` (ordine casuale) e `/feed/?count=5` (numero di articoli, fino a 500)
 * **Feed in testo semplice**: feed senza HTML, oppure in HTML con `/feed/?html`
 * **Hashtag per FS Poster**: `{hashtags}`, `{hashtags_categories}` e `{hashtags_tags}` con le iniziali maiuscole (#PensieroCritico), senza spazi né doppioni
-* **Carosello su TikTok per FS Poster**: le nuove condivisioni TikTok usano "Tutti i media allegati" (le immagini allegate all'articolo escono come carosello di foto) invece della sola immagine in evidenza, che FS Poster non lascia cambiare
+* **Caroselli per FS Poster**: su TikTok le nuove condivisioni usano "Tutti i media allegati" invece della sola immagine in evidenza; le condivisioni in attesa di Instagram e TikTok passano a "Personalizzato" con le sole immagini allegate, senza l'immagine in evidenza in testa (che su Instagram taglia le slide verticali). Impostazioni in Staipa → Caroselli FS Poster
 * **Icona Substack**: Substack tra le icone del blocco Icone social, con il suo logo
 * **Ritocchi a Feedzy**: riassunto completo, un elemento a caso con `order=rand` in fondo all'indirizzo, descrizione senza HTML
 
@@ -42,6 +42,9 @@ In wp-config.php: `define( 'STAIPA_SPEGNI', 'contenuti' );` spegne tutto, `defin
 3. Se avevi i vecchi plugin separati, disattivali e cancellali: i moduli ne usano lo stesso codice, gli stessi shortcode e le stesse impostazioni. Finché un vecchio plugin è attivo, il modulo corrispondente resta fermo.
 
 == Changelog ==
+
+= 1.16.0 =
+* Il modulo Carosello su TikTok diventa Caroselli per FS Poster: le condivisioni in attesa delle reti scelte (di serie Instagram e TikTok) passano a "Personalizzato" con le sole immagini allegate, senza l'immagine in evidenza in testa. Controllo ogni 5 minuti e dopo ogni salvataggio; pagina con impostazioni e stato in Staipa → Caroselli FS Poster.
 
 = 1.15.0 =
 * Nuovo modulo Icona Substack: Substack tra le icone del blocco Icone social, con il suo logo (WordPress 6.9 o successivo).

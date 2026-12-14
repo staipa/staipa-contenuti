@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name: Staipa Contenuti
- * Description: Blocchi e shortcode per i contenuti, ognuno con il suo interruttore: albero delle pagine figlie, elenco e blocco delle categorie, siti amici, lettore di feed RSS, schede video, contenuto a tempo, leggi anche, compatibilità con i contenuti di Jetpack, anno e dominio, parametri dei feed, feed in testo semplice, ritocchi a Feedzy, hashtag e carosello su TikTok per FS Poster, icona Substack nelle icone social. Impostazioni e guida in Staipa → Contenuti.
- * Version: 1.15.0
+ * Description: Blocchi e shortcode per i contenuti, ognuno con il suo interruttore: albero delle pagine figlie, elenco e blocco delle categorie, siti amici, lettore di feed RSS, schede video, contenuto a tempo, leggi anche, compatibilità con i contenuti di Jetpack, anno e dominio, parametri dei feed, feed in testo semplice, ritocchi a Feedzy, hashtag e caroselli per FS Poster, icona Substack nelle icone social. Impostazioni e guida in Staipa → Contenuti.
+ * Version: 1.16.0
  * Author: Stefano Giolo
  * Author URI: https://www.stefanogiolo.it
  * License: GPLv2 or later
@@ -129,9 +129,9 @@ final class Staipa_Contenuti {
 				'vecchio'     => '',
 			),
 			'tiktok-fs-poster'  => array(
-				'nome'        => 'Carosello su TikTok per FS Poster',
-				'descrizione' => 'Per il plugin FS Poster: le nuove condivisioni TikTok usano tutte le immagini allegate all\'articolo (carosello di foto) invece della sola immagine in evidenza.',
-				'shortcode'   => 'TikTok',
+				'nome'        => 'Caroselli per FS Poster',
+				'descrizione' => 'Per il plugin FS Poster: su TikTok tutte le immagini allegate invece della sola immagine in evidenza, e caroselli di Instagram e TikTok senza la copertina in testa (che taglia le slide verticali). Impostazioni in Staipa → Caroselli FS Poster.',
+				'shortcode'   => 'Instagram, TikTok',
 				'vecchio'     => '',
 			),
 		);

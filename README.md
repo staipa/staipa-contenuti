@@ -17,7 +17,7 @@ Plugin WordPress che riunisce blocchi e shortcode per i contenuti. Ogni funzione
 | Parametri dei feed | `/feed/?rand` `/feed/?count=5` | Ordine casuale e numero di articoli (1-500) nei feed del sito |
 | Feed in testo semplice | `/feed/?html` | Feed senza HTML; con `?html` in HTML con i paragrafi |
 | Hashtag per FS Poster | `{hashtags}` | Per FS Poster: hashtag da categorie e tag con le iniziali maiuscole (#PensieroCritico), senza spazi né doppioni |
-| Carosello su TikTok per FS Poster | TikTok | Per FS Poster: le nuove condivisioni TikTok usano tutte le immagini allegate all'articolo (carosello di foto) invece della sola immagine in evidenza |
+| Caroselli per FS Poster | Instagram, TikTok | Per FS Poster: su TikTok tutte le immagini allegate invece della sola immagine in evidenza; caroselli di Instagram e TikTok senza la copertina in testa. Impostazioni in *Staipa → Caroselli FS Poster* |
 | Icona Substack | blocco Icone social | Substack tra le icone social, con il suo logo invece dell'icona generica (WordPress 6.9+) |
 | Ritocchi a Feedzy | `order=rand` | Per Feedzy RSS Feeds: riassunto completo, un elemento a caso, descrizione senza HTML |
 
